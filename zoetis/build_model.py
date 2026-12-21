@@ -125,22 +125,22 @@ DRIVERS = [
     # key, label, unit, bear, base, bull, rationale  (values 2027..2031; % as decimals)
     ("us_visits", "US vet visit growth (all-in, ex price)", "%",
      [-.03, -.025, -.015, -.01, -.01], [-.02, -.01, -.005, 0, .005], [-.01, 0, .01, .01, .01],
-     "Q3'26 canine visits -5% (ZTS); CATalyst Council -2.2% FY to Jun-27; Carbon Arc vet txns -5.3% YoY Q3'26"),
+     "IDEXX 10-K FY25: US same-store clinical visits -2% in 2025, similar expected 2026; Carbon Arc vet txns -5.3% YoY Q3'26"),
     ("us_price", "US CA price/mix (net of gross-to-net)", "%",
      [-.01, 0, .01, .015, .015], [.01, .02, .025, .025, .025], [.02, .03, .03, .035, .035],
-     "Q3'26 price -1% (GTN investment in Apoquel). Hist. +4-6%. Carbon Arc ticket/visit turned -2% YoY in Q3'26"),
+     "10-Q Q3'26: price -1% (lower net price realisation). 10-Ks: price +5%/+6%/+4% in 2023/24/25. Carbon Arc ticket -2% Q3'26"),
     ("us_comp", "US CA competitive share loss (derm/paras)", "%",
      [-.05, -.035, -.02, -.01, -.005], [-.03, -.02, -.01, -.005, 0], [-.015, -.005, 0, 0, 0],
-     "Zenrelia (+7pt JAK share YoY), Credelio Quattro (+9pt), Numelvi (MRK), Befrena (ELAN) in 2027"),
+     "Elanco Q3'26 8-K: Zenrelia +7pt US JAK share YoY, Credelio Quattro +9pt; Befrena full launch Q1'27"),
     ("us_channel", "US CA compliance uplift from home delivery/e-com", "%",
      [.002] * 5, [.003] * 5, [.005] * 5,
-     "Autoship ~11 vs ~6 doses/yr of parasiticide; small aggregate effect (see Alt Data)"),
+     "Analyst estimate. ZTS 10-K: online/retail 'may increase pet owner compliance' but retailer buying power risks margin"),
     ("intl_mkt", "Intl CA underlying market growth", "%",
      [.03, .03, .035, .04, .04], [.045, .05, .05, .055, .055], [.055, .06, .06, .06, .06],
      "Q3'26 Intl paras +10% (Simparica Trio), OA pain +13%; derm -20%"),
     ("intl_comp", "Intl CA competitive drag (derm)", "%",
      [-.03, -.025, -.015, -.005, 0], [-.02, -.01, -.005, 0, 0], [-.01, -.005, 0, 0, 0],
-     "Zenrelia gained 10pts in Europe 1H26; 40%+ share in Japan"),
+     "10-Q Q3'26: Intl CA flat organic; key dermatology down; Zenrelia approved in EU/Japan/Canada/Australia (Elanco 10-K)"),
     ("us_ls", "US Livestock growth", "%",
      [.01, .01, .015, .02, .02], [.025, .025, .03, .03, .03], [.035] * 5,
      "Q3'26 US LS +5% (cattle, swine, poultry vaccines); cattle cycle risk"),
@@ -156,22 +156,22 @@ DRIVERS = [
      [0] * 5, [0] * 5, [1] * 5, "Dossier prep + design cycle compression. FDA CVM ambition 10->5 yrs"),
     ("gm", "Gross margin (adj.)", "%",
      [.705, .705, .708, .71, .71], [.713, .715, .718, .72, .722], [.718, .722, .725, .728, .73],
-     "2025A ~72%; US GM ~83% vs Intl ~70% -> geographic mix is a headwind"),
+     "FY25 adj. COGS 28.1% (Q4'25 8-K); FY26 guide ~29%; US segment GM 82.2% vs Intl 68.9% (Q3'26)"),
     ("sga", "SG&A % revenue", "%",
      [.273, .270, .268, .266, .265], [.266, .262, .258, .255, .253], [.263, .258, .253, .25, .248],
      "Bear: promo / DTC spend to defend Apoquel & Simparica"),
-    ("rd", "R&D % revenue (pre-AI savings)", "%", [.074] * 5, [.074] * 5, [.074] * 5, "~$700M/yr, ~2x Elanco"),
+    ("rd", "R&D % revenue (pre-AI savings)", "%", [.074] * 5, [.074] * 5, [.074] * 5, "10-K: R&D $698M FY25; FY26 guide adj. $705-715M (~7.6%)"),
     ("ai_rd_bps", "AI: R&D + G&A efficiency (bps of revenue)", "%",
      [0] * 5, [0, .0005, .001, .0015, .002], [0, .001, .002, .003, .004],
-     "Cost side is where AI shows up first (Aurelion agrees)"),
+     "Analyst estimate; ZTS 10-K says AI used to 'improve research efficiency' - not quantified"),
     ("capex", "Capex % revenue", "%", [.06, .058, .056, .054, .052], [.06, .058, .056, .054, .052],
      [.06, .058, .056, .054, .052], "Antibody capacity build largely done"),
     ("bb_pct", "Buyback % of post-dividend FCF (rest repays debt)", "%", [.6] * 5, [.6] * 5, [.6] * 5, ""),
     ("px_g", "Share price drift used to price buybacks", "%", [0] * 5, [.10] * 5, [.18] * 5, ""),
     ("dps_g", "DPS growth", "%", [.03] * 5, [.05] * 5, [.07] * 5, ""),
     ("exit_pe", "Exit P/E on NTM EPS (Dec-29, on 2030E)", "x", [11] * 5, [15] * 5, [19] * 5,
-     "5-yr range ~11x-35x; Elanco ~20x; Aurelion fair 16x"),
-    ("exit_ev", "Exit EV/EBITDA on NTM (Dec-29)", "x", [8.5] * 5, [11] * 5, [14] * 5, "Aurelion 13x"),
+     "Analyst judgement. At $80.15 the stock trades ~12.7x FY26 guide adj. EPS midpoint"),
+    ("exit_ev", "Exit EV/EBITDA on NTM (Dec-29)", "x", [8.5] * 5, [11] * 5, [14] * 5, "Analyst judgement"),
 ]
 r = 8
 for key, lab, unit, bear, base, bull, why in DRIVERS:
@@ -199,8 +199,8 @@ def D(key, y):
 # ---------------------------------------------------------------- Pipeline & AI
 pp = sheet("Pipeline & AI", {"B": 14, "N": 11, "O": 11, "P": 11, "Q": 11, "R": 11})
 title(pp, "Pipeline Build & AI Top-Line Attribution",
-      "Risk-adjusted, net of cannibalisation. Peak sales / PoS are analyst estimates (ZTS discloses '12 programs >$100M' "
-      "and CKD TAM $3-4B, oncology $1.2-1.7B, but not per-asset forecasts).")
+      "Risk-adjusted, net of cannibalisation. Peak sales / PoS / timing are analyst estimates. Zoetis discloses only '>12 "
+      "potential blockbusters' (>= $100M) in CKD, oncology, cardiology, anxiety, obesity (8-K, Q1/Q2'26) - no per-asset data.")
 put(pp, "A4", "Ramp curve (% of peak by year since launch)", font=F_BOLD)
 RAMP = [0.2, 0.45, 0.7, 0.9, 1.0, 1.0]
 for i, v in enumerate(RAMP):
@@ -210,11 +210,11 @@ put(pp, "A5", "Year since launch", font=F_NOTE)
 RAMP_RNG = "$C$4:$H$4"
 
 PROD = [
-    ("Long-acting Cytopoint (canine derm)", 2027, 450, .90, .45, .65),
-    ("Lenivia - US (long-acting canine OA mAb)", 2027, 300, .85, .35, .70),
-    ("Portela (long-acting feline OA mAb)", 2027, 150, .85, .30, .60),
-    ("Simparica Duo", 2027, 250, .90, .40, .40),
-    ("Convenia RTU & lifecycle", 2027, 150, .80, .30, .50),
+    ("Dermatology lifecycle/defence (not disclosed - est.)", 2027, 450, .90, .45, .65),
+    ("Lenivia - US (approved EU/CA/GB/CH; US timing est.)", 2027, 300, .85, .35, .70),
+    ("Portela (approved EU/CA/GB/CH; US timing est.)", 2027, 150, .85, .30, .60),
+    ("Parasiticide lifecycle (not disclosed - est.)", 2027, 250, .90, .40, .40),
+    ("Convenia RTU for Dogs (FDA Oct-26, avail. Q1'27)", 2027, 150, .80, .30, .50),
     ("Next-gen JAK / Apoquel lifecycle", 2028, 200, .70, .50, .60),
     ("Feline chronic kidney disease", 2029, 700, .45, 0, .65),
     ("Oncology mAb #1", 2029, 300, .40, 0, .60),
@@ -306,16 +306,16 @@ for i, t in enumerate([
 # ---------------------------------------------------------------- Revenue Model
 rv = sheet("Revenue Model")
 title(rv, "Revenue Model: segment driver tree, franchise and geography build",
-      "History: species totals per company/FactSet (via Aurelion); US/Intl x species split and franchise splits are "
-      "analyst estimates - verify against 10-K segment note.")
+      "History: US/Intl x species from Zoetis 10-K segment tables (FY21-25) and Q3'26 10-Q (9M'26). Franchise and "
+      "geography splits below are analyst estimates - Zoetis does not disclose franchise revenue.")
 year_header(rv, 4, "Segment build (driver tree)")
 SEG_HIST = {  # US CA, US LS, Intl CA, Intl LS, Other
-    2021: [3030, 1012, 1659, 1993, 82],
-    2022: [3413, 900, 1790, 1891, 86],
-    2023: [3740, 900, 1836, 1990, 78],
-    2024: [4100, 900, 2178, 1998, 80],
-    2025: [4300, 880, 2287, 1884, 116],
-    2026: [4000, 925, 2280, 1974, 107],  # guide-anchored (FY26 guide $9.22-9.32B)
+    2021: [2990, 1052, 1699, 1953, 82],    # 10-K FY22 segment table (FY21 col)
+    2022: [3341, 972, 1862, 1819, 86],     # 10-K FY23
+    2023: [3529, 1026, 2047, 1864, 78],    # 10-K FY24
+    2024: [4054, 1020, 2224, 1878, 80],    # 10-K FY25
+    2025: [4220, 877, 2367, 1887, 116],    # 10-K FY25 (as reported, pre Fiscal Year Alignment recast)
+    2026: [3839, 953, 2463, 1905, 110],    # 9M'26 10-Q actual + Q4 so total = FY26 guide midpoint $9,270M
 }
 R = {}
 row = 5
@@ -524,7 +524,7 @@ lines = [
     ("sga_p", "  % revenue", False), ("rd", "R&D (pre AI savings)", False), ("rd_p", "  % revenue", False),
     ("ai", "AI efficiency savings (R&D/G&A)", False), ("ebit", "Adj. EBIT", True), ("ebit_m", "  margin", False),
     ("da", "Depreciation & non-acquired amortisation", False), ("ebitda", "Adj. EBITDA", True),
-    ("ebitda_m", "  margin", False), ("ebitda_g", "  growth", False), ("aur_ebitda", "  memo: FactSet/Aurelion EBITDA", False),
+    ("ebitda_m", "  margin", False), ("ebitda_g", "  growth", False), ("aur_ebitda", "  memo: (unused)", False),
     ("amort", "Amortisation of acquired intangibles", False), ("oneoff", "Restructuring, impairments & other", False),
     ("gebit", "GAAP operating income", True), ("intexp", "Interest expense", False), ("intinc", "Interest income", False),
     ("netint", "Net interest expense", False), ("pbt", "GAAP pre-tax income", True), ("tax_r", "  tax rate", False),
@@ -540,13 +540,16 @@ for k, lab, b in lines:
     I[k] = row
     label(is_, row, lab, bold=b)
     row += 1
-HIST_PL = {  # gm, rd, da, amort, oneoff, netint(exp, inc), tax, sh, adj eps target, dps, aurelion ebitda
-    2021: dict(gm=.706, rd=508, da=300, amort=160, oneoff=50, ie=230, ii=6, t=.195, sh=476.7, eps=4.65, dps=1.00, aur=3285),
-    2022: dict(gm=.700, rd=539, da=330, amort=155, oneoff=60, ie=245, ii=25, t=.195, sh=470.4, eps=5.10, dps=1.30, aur=3388),
-    2023: dict(gm=.706, rd=614, da=360, amort=150, oneoff=80, ie=290, ii=70, t=.20, sh=462.3, eps=5.61, dps=1.50, aur=3524),
-    2024: dict(gm=.710, rd=682, da=400, amort=145, oneoff=90, ie=270, ii=70, t=.20, sh=454.9, eps=6.02, dps=1.73, aur=3842),
-    2025: dict(gm=.720, rd=700, da=430, amort=140, oneoff=100, ie=275, ii=60, t=.195, sh=443.8, eps=6.29, dps=2.00, aur=4084),
-    2026: dict(gm=.716, rd=696, da=450, amort=135, oneoff=60, ie=None, ii=None, t=.20, sh=416.0, eps=None, dps=2.12, aur=3909),
+# Source: Zoetis 10-K FY21-FY25 (adj. EPS, adj. net income reconciliation, depreciation/amortisation, interest,
+# R&D, ETR, diluted shares, dividends paid per share via XBRL); FY25 adj. cost lines from Q4'25 release (8-K 12-Feb-26).
+# 2026E: FY26 guidance (8-K 5-Nov-26): adj. COGS ~29%, adj. R&D $705-715M, adj. interest & other ~$215M, ETR ~20%.
+HIST_PL = {  # gm (adj), rd (adj), da (ex-PPA), amort (PPA), oneoff (sig. items pre-tax), int exp, int inc, tax, sh, adj eps, dps
+    2021: dict(gm=.705, rd=508, da=273, amort=175, oneoff=30, ie=224, ii=6, t=.182, sh=476.7, eps=4.70, dps=1.075),
+    2022: dict(gm=.697, rd=539, da=306, amort=160, oneoff=30, ie=221, ii=50, t=.205, sh=470.4, eps=4.88, dps=1.35),
+    2023: dict(gm=.702, rd=614, da=338, amort=153, oneoff=-24, ie=239, ii=103, t=.203, sh=462.3, eps=5.32, dps=1.557),
+    2024: dict(gm=.707, rd=684, da=357, amort=140, oneoff=97, ie=225, ii=106, t=.203, sh=454.8, eps=5.92, dps=1.796),
+    2025: dict(gm=.719, rd=696, da=359, amort=128, oneoff=84, ie=222, ii=93, t=.204, sh=443.8, eps=6.41, dps=2.03),
+    2026: dict(gm=.709, rd=710, da=360, amort=118, oneoff=265, ie=None, ii=None, t=.20, sh=415.0, eps=None, dps=2.12),
 }
 for y in YEARS:
     c = COL[y]
@@ -592,7 +595,6 @@ for y in YEARS:
         put(is_, f"{c}{I['tax_r']}", h["t"], PCT, fill=FILL_INPUT)
         put(is_, f"{c}{I['sh']}", h["sh"], NUM1, fill=FILL_INPUT)
         put(is_, f"{c}{I['dps']}", h["dps"], EPS, fill=FILL_INPUT)
-        put(is_, f"{c}{I['aur_ebitda']}", h["aur"], NUM)
         if y in HIST:
             put(is_, f"{c}{I['intexp']}", h["ie"], NUM, fill=FILL_INPUT)
             put(is_, f"{c}{I['intinc']}", h["ii"], NUM, fill=FILL_INPUT)
@@ -603,9 +605,9 @@ for y in YEARS:
             put(is_, f"{c}{I['sga']}",
                 f"={c}{I['gp']}-{c}{I['rd']}-{round(ebit, 1)}", NUM)
         else:  # 2026E
-            put(is_, f"{c}{I['sga']}", f"={c}{I['rev']}*0.262", NUM)
-            put(is_, f"{c}{I['intexp']}", f"='Balance Sheet'!{p}{{DEBT}}*0.04", NUM)
-            put(is_, f"{c}{I['intinc']}", f"='Balance Sheet'!{p}{{CASH}}*0.03", NUM)
+            put(is_, f"{c}{I['sga']}", 2365, NUM, fill=FILL_INPUT)  # FY26 guide adj. SG&A $2,340-2,370M
+            put(is_, f"{c}{I['intexp']}", 250, NUM, fill=FILL_INPUT)  # 9M'26 $185M run-rate
+            put(is_, f"{c}{I['intinc']}", 35, NUM, fill=FILL_INPUT)   # so net = guide ~$215M
     else:
         put(is_, f"{c}{I['gm']}", f"={D('gm', y)}", PCT)
         put(is_, f"{c}{I['sga']}", f"={c}{I['rev']}*{D('sga', y)}", NUM)
@@ -615,14 +617,16 @@ for y in YEARS:
         put(is_, f"{c}{I['amort']}", f"={p}{I['amort']}-5", NUM)
         put(is_, f"{c}{I['oneoff']}", 0, NUM)
         put(is_, f"{c}{I['tax_r']}", 0.20, PCT, fill=FILL_INPUT)
-        put(is_, f"{c}{I['intexp']}", f"='Balance Sheet'!{p}{{DEBT}}*0.04", NUM)
-        put(is_, f"{c}{I['intinc']}", f"='Balance Sheet'!{p}{{CASH}}*0.03", NUM)
+        # blended cost: 2.75% while the 0.25% convert is outstanding; 3.5% from 2029 (convert matures Jun-29,
+        # 2027-28 maturities of $2.1B refinanced at ~5%). Cash yield 2.5%.
+        put(is_, f"{c}{I['intexp']}", f"='Balance Sheet'!{p}{{DEBT}}*{0.0275 if y < 2029 else 0.035}", NUM)
+        put(is_, f"{c}{I['intinc']}", f"='Balance Sheet'!{p}{{CASH}}*0.025", NUM)
         put(is_, f"{c}{I['sh']}", f"=('Balance Sheet'!{p}{{SHYE}}+'Balance Sheet'!{c}{{SHYE}})/2", NUM1)
         put(is_, f"{c}{I['dps']}", f"={p}{I['dps']}*(1+{D('dps_g', y)})", EPS)
 
 # ---------------------------------------------------------------- Balance Sheet
 bs = sheet("Balance Sheet")
-title(bs, "Balance Sheet", "2023A-2025A approximated from filings memory - verify vs 10-K/10-Q. Cash is the plug via the "
+title(bs, "Balance Sheet", "2023A-2025A from Zoetis 10-K (SEC XBRL); other current/non-current lines are residuals that tie to filed totals. Cash is the plug via the "
       "cash flow statement; balance check row must be zero.")
 year_header(bs, 4, "Balance sheet")
 B = {}
@@ -643,13 +647,13 @@ for k, lab, b in bl:
         B[k] = row
         label(bs, row, lab, bold=b)
     row += 1
-BS_HIST = {
-    2023: dict(cash=2040, ar=1304, inv=2564, oca=400, ppe=3400, gw=2750, intang=1500, olta=1250, ap=400, accr=1700,
-               debt=6600, oltl=1300, shye=458.0),
-    2024: dict(cash=1987, ar=1330, inv=2546, oca=380, ppe=3650, gw=2720, intang=1380, olta=1300, ap=420, accr=1750,
-               debt=6600, oltl=1150, shye=450.0),
-    2025: dict(cash=2000, ar=1380, inv=2600, oca=400, ppe=3800, gw=2750, intang=1240, olta=1350, ap=430, accr=1780,
-               debt=8000, oltl=1150, shye=438.0),
+BS_HIST = {  # Zoetis 10-K balance sheets via SEC XBRL; 'other' lines are derived residuals so totals tie to filed totals
+    2023: dict(cash=2041, ar=1304, inv=2564, oca=434, ppe=3204, gw=2759, intang=1338, olta=642, ap=411, accr=1475,
+               debt=6567, oltl=842, shye=458.4),
+    2024: dict(cash=1987, ar=1316, inv=2306, oca=377, ppe=3391, gw=2724, intang=1127, olta=1009, ap=433, accr=1629,
+               debt=6570, oltl=835, shye=448.5),
+    2025: dict(cash=2312, ar=1590, inv=2430, oca=436, ppe=3681, gw=2767, intang=998, olta=1253, ap=487, accr=1748,
+               debt=9042, oltl=859, shye=424.9),
 }
 BS_YEARS = [2023, 2024, 2025, 2026] + PROJ
 for y in BS_YEARS:
@@ -703,7 +707,7 @@ for y in BS_YEARS:
 cf = sheet("Cash Flow")
 title(cf, "Cash Flow Statement & Capital Allocation",
       "Policy: dividends first; Buyback % of residual FCF per Drivers; remainder repays debt. 2026E buyback/debt are "
-      "inputs (accelerated repurchase year). Historic FCF per Aurelion/FactSet.")
+      "inputs (9M'26 10-Q actuals + Q4 estimate). Historic FCF = 10-K operating cash flow less capex.")
 year_header(cf, 4, "Cash flow")
 C = {}
 cl = [("ni", "GAAP net income", False), ("da", "Depreciation & amortisation (incl. acquired)", False),
@@ -716,7 +720,7 @@ cl = [("ni", "GAAP net income", False), ("da", "Depreciation & amortisation (inc
       ("post", "FCF after dividends", True), ("bb", "Share repurchases", False), ("debtchg", "Net debt issuance / (repayment)", False),
       ("netchg", "Net change in cash", True), ("begcash", "Beginning cash", False), ("endcash", "Ending cash", True),
       (None, "", False), ("px", "Avg. repurchase price ($/sh)", False), ("bbsh", "Shares repurchased (M)", False),
-      ("bb_y", "Buyback yield on avg mkt cap", False), ("hist_fcf", "Memo: historic FCF (FactSet/Aurelion)", False),
+      ("bb_y", "Buyback yield on avg mkt cap", False), ("hist_fcf", "Memo: historic FCF (10-K CFO - capex)", False),
       ("hist_capex", "Memo: historic capex", False)]
 row = 5
 for k, lab, b in cl:
@@ -724,7 +728,7 @@ for k, lab, b in cl:
         C[k] = row
         label(cf, row, lab, bold=b)
     row += 1
-HFCF = {2021: (2000, 477), 2022: (2013, 586), 2023: (1621, 732), 2024: (2466, 655), 2025: (2496, 621)}
+HFCF = {2021: (1736, 477), 2022: (1326, 586), 2023: (1621, 732), 2024: (2298, 655), 2025: (2283, 621)}  # 10-K
 for y, (f, cx) in HFCF.items():
     put(cf, f"{COL[y]}{C['hist_fcf']}", f, NUM)
     put(cf, f"{COL[y]}{C['hist_capex']}", cx, NUM)
@@ -732,7 +736,7 @@ for y, (f, cx) in HFCF.items():
     put(cf, f"{COL[y]}{C['capex']}", f"=-{COL[y]}{C['hist_capex']}", NUM)
     put(cf, f"{COL[y]}{C['fcf_conv']}", f"={COL[y]}{C['fcf']}/'Income Statement'!{COL[y]}{I['adjni']}", PCT)
     put(cf, f"{COL[y]}{C['fcf_ebitda']}", f"={COL[y]}{C['fcf']}/'Income Statement'!{COL[y]}{I['ebitda']}", PCT)
-ENTRY_PX = 78.70
+ENTRY_PX = 80.15  # last trade 21-Dec-2026
 for y in [2026] + PROJ:
     c, p = COL[y], COL[y - 1]
     put(cf, f"{c}{C['ni']}", f"='Income Statement'!{c}{I['ni']}", NUM)
@@ -744,7 +748,7 @@ for y in [2026] + PROJ:
         put(cf, f"{c}{C[k]}", f"={s}('Balance Sheet'!{c}{B[bk]}-'Balance Sheet'!{p}{B[bk]})", NUM)
     put(cf, f"{c}{C['cfo']}", f"=SUM({c}{C['ni']}:{c}{C['d_accr']})", NUM, bold=True)
     if y == 2026:
-        put(cf, f"{c}{C['capex']}", -600, NUM, fill=FILL_INPUT)
+        put(cf, f"{c}{C['capex']}", -500, NUM, fill=FILL_INPUT)  # 9M'26 $334M (10-Q)
     else:
         put(cf, f"{c}{C['capex']}", f"=-'Income Statement'!{c}{I['rev']}*{D('capex', y)}", NUM)
     put(cf, f"{c}{C['capex_p']}", f"=-{c}{C['capex']}/'Income Statement'!{c}{I['rev']}", PCT)
@@ -755,9 +759,9 @@ for y in [2026] + PROJ:
     put(cf, f"{c}{C['div']}", f"=-'Income Statement'!{c}{I['dps']}*'Balance Sheet'!{p}{{SHYE}}", NUM)
     put(cf, f"{c}{C['post']}", f"={c}{C['fcf']}+{c}{C['div']}", NUM, bold=True)
     if y == 2026:
-        put(cf, f"{c}{C['bb']}", -3000, NUM, fill=FILL_INPUT)
-        put(cf, f"{c}{C['debtchg']}", 800, NUM, fill=FILL_INPUT)
-        put(cf, f"{c}{C['px']}", 98, EPS, fill=FILL_INPUT)
+        put(cf, f"{c}{C['bb']}", -2000, NUM, fill=FILL_INPUT)   # 9M'26 $1,690M incl. excise (10-Q) + Q4 est.
+        put(cf, f"{c}{C['debtchg']}", 0, NUM, fill=FILL_INPUT)    # no issuance/maturity in 2026 (10-Q debt table)
+        put(cf, f"{c}{C['px']}", 91, EPS, fill=FILL_INPUT)        # 9M avg ~$94 (17.7M sh / $1,659M); Q3 $74.77
     else:
         put(cf, f"{c}{C['bb']}", f"=-MAX(0,{c}{C['post']})*{D('bb_pct', y)}", NUM)
         put(cf, f"{c}{C['debtchg']}", f"=-MAX(0,{c}{C['post']})*(1-{D('bb_pct', y)})", NUM)
@@ -791,7 +795,7 @@ for y in [2026] + PROJ:
     bs[f"{c}{B['shye']}"].value = bs[f"{c}{B['shye']}"].value.replace(
         f"-'Cash Flow'!{c}{C['bb']}/", f"+'Cash Flow'!{c}{C['bb']}/")
 # 2026 shares: guide-implied average is an input; YE derived from buyback
-is_[f"{COL[2026]}{I['sh']}"].value = 416.0
+is_[f"{COL[2026]}{I['sh']}"].value = 415.0  # 9M'26 avg 417.3M, Q3 411.6M (10-Q)
 
 # ---------------------------------------------------------------- Returns
 rt = sheet("Returns (3Y)", {"B": 14, "C": 13, "D": 13, "E": 13, "F": 13})
@@ -799,7 +803,7 @@ title(rt, "3-Year Holding Period Return - live scenario",
       "Entry Dec-2026, exit Dec-2029 on NTM (2030E) earnings. This is the number the position is sized on.")
 put(rt, "A4", "Scenario", font=F_BOLD); put(rt, "C4", "=Drivers!D4", font=F_BOLD)
 rows_rt = [
-    ("Entry price ($, 17-Dec-2026)", ENTRY_PX, EPS),
+    ("Entry price ($, 21-Dec-2026)", ENTRY_PX, EPS),
     ("Diluted shares (YE26, M)", f"='Balance Sheet'!{COL[2026]}{B['shye']}", NUM1),
     ("Market cap ($M)", "=C5*C6", NUM),
     ("Net debt YE26 ($M)", f"='Balance Sheet'!{COL[2026]}{B['nd']}", NUM),
@@ -1014,7 +1018,7 @@ sm.sheet_view.showGridLines = False
 for k, w in {"A": 44, "B": 14, "C": 14, "D": 14, "E": 14, "F": 14, "G": 14, "H": 14}.items():
     sm.column_dimensions[k].width = w
 title(sm, "Zoetis Inc. (NYSE: ZTS) - L/S Model Summary",
-      "Price $78.70 (17-Dec-2026). 3-year hold. Live scenario per Drivers!C4. All $M except per share.")
+      "Price $80.15 (21-Dec-2026). 3-year hold. Live scenario per Drivers!C4. All $M except per share.")
 put(sm, "A4", "Live scenario", font=F_BOLD)
 put(sm, "B4", "=Drivers!D4", font=F_BOLD, fill=FILL_KEY)
 hdr = ["", "2025A", "2026E", "2027E", "2028E", "2029E", "2030E"]
@@ -1060,7 +1064,7 @@ r += 4
 put(sm, f"A{r}", "Colour code: blue = input, black = formula, green = link to another tab, yellow fill = input cell, "
                  "green fill = key output.", font=F_NOTE)
 put(sm, f"A{r+1}", "Data: Zoetis Q1-Q3'26 calls & FY26 guide (via Carbon Arc document archive); Elanco Q3'26 call; "
-                   "Carbon Arc US card panel; Aurelion Research primer (17-Dec-2026); analyst estimates where flagged.",
+                   "Zoetis 10-K FY21-25, 10-Q Q3'26, 8-K earnings releases (SEC EDGAR); IDEXX/Elanco/Chewy filings; Carbon Arc US card panel; analyst estimates where flagged.",
     font=F_NOTE)
 
 for ws in wb.worksheets:
