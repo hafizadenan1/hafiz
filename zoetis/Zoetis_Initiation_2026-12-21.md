@@ -1,6 +1,6 @@
 # Zoetis Inc. (NYSE: ZTS): Initiation, rebuilt from primary sources
 
-**Date:** 21-Dec-2026 | **Price:** $80.15 [M] | **Horizon:** 3-year hold (exit Dec-2029) | **Model:** `Zoetis_Financial_Model_2026-12-21.xlsx`
+**Date:** 21-Dec-2026 | **Price:** $80.15 [M] | **Horizon:** 3-year hold (exit Dec-2029) | **Model:** `Zoetis_Financial_Model_2026-12-21.xlsx` (by-drug revision 22-Dec-2026)
 
 **How to read the sourcing.** Each number carries a bracketed tag that points to the source list at the end. Most sources are SEC filings: Zoetis's own, plus Elanco, IDEXX and Chewy as cross-checks. **[A]** marks my estimate or judgement, and each one says so. **[CA]** marks Carbon Arc card-panel alternative data. I did not use the Aurelion primer for any number, assumption or argument here. The first model's history leaned on it, and that history is now replaced with 10-K figures (see section 9).
 
@@ -39,19 +39,21 @@
 | | Bear | Base | Bull |
 |---|---|---|---|
 | Probability [A] | 30% | 50% | 20% |
-| Revenue 2030E ($M) | 9,689 | 11,130 | 12,255 |
-| Adj. EPS 2030E | $7.39 | $9.13 | $10.48 |
-| Adj. EPS CAGR 2026–30E | 3.9% | 9.6% | 13.4% |
-| Exit price, Dec-29 (average of P/E and EV/EBITDA methods) | $80 | $134 | $198 |
-| 3-year IRR incl. dividends | **2.6%** | **21.3%** | **37.5%** |
-| AI-attributable revenue 2030E ($M) | 0 | 0 | 300 |
+| Revenue 2030E ($M) | 9,386 | 10,913 | 11,934 |
+| Adj. EPS 2030E | $7.14 | $8.93 | $10.17 |
+| Adj. EPS CAGR 2026–30E | 3.1% | 9.0% | 12.6% |
+| Exit price, Dec-29 (average of P/E and EV/EBITDA methods) | $77 | $131 | $192 |
+| 3-year IRR incl. dividends | **1.5%** | **20.4%** | **36.2%** |
+| AI-attributable revenue 2030E ($M) | 0 | 0 | 295 |
 
-Probability-weighted IRR is about **18.9%**. Model outputs are in [A]. History is in [Z1–Z14].
+Probability-weighted IRR is about **17.9%**. Model outputs are in [A]. History is in [Z1–Z14].
 
-**The weakest assumption in the Base case [A].** The Base needs adjusted EPS to compound at **9.6%** from 2026 to 2030.
+**What changed in the by-drug revision (22-Dec-2026).** Companion-animal revenue is now built drug by drug (Simparica, Apoquel, Cytopoint, OA pain mAbs, diagnostics, everything else). US generic erosion is switched on from each drug's Green Book patent wall [FDA]. That cut the Base IRR by about 1 point, from 21.3% to 20.4%. Two reasons: Apoquel now declines every year and loses US tablet exclusivity in 2031 (inside the exit multiple), and Simparica is flat in 2027 as generic fluralaner and afoxolaner reset class pricing. Section 9A has the detail.
+
+**The weakest assumption in the Base case [A].** The Base needs adjusted EPS to compound at **9.0%** from 2026 to 2030.
 - That is faster than the **8.1%** Zoetis actually delivered in 2021–25, when price was adding 4–6% a year. Its EPS went from $4.70 to $6.41 [Z1, Z5].
 - About 3 points a year come from buybacks: the share count falls from 415M to 366M [A].
-- The remaining ~6% has to come from US companion animal recovering to +6–7% growth by 2029–30, helped by about $1B of risk-adjusted new-product revenue.
+- The remaining ~6% has to come from US companion animal recovering to +6–7% growth by 2029–30, helped by about $0.9B of risk-adjusted new-product revenue. About three-quarters of that is from programs Zoetis has not disclosed (section 9A).
 
 Read the Base case as "management delivers the pipeline it has described." Don't read it as "nothing goes wrong."
 
@@ -346,7 +348,8 @@ Sources: [Z1–Z5, Z14]. FCF = operating cash flow − capex [A].
 
 **Model mechanics** (`Zoetis_Financial_Model_2026-12-21.xlsx`):
 - Three linked statements (income statement, balance sheet, cash flow).
-- Driver-based revenue: US companion animal = vet visits × price + share loss + channel.
+- Revenue switch at `Drivers!C6`. **2 = by-drug bottom-up (default):** companion animal is built from the `Drug Build` tab. **1 = segment top-down:** US companion animal = vet visits × price + share loss + channel. Both are shown side by side, and they differ by −0.2% in 2027E and −1.9% in 2030E.
+- New tabs: `Drug Build`, `Patents & Exclusivity`, `Pipeline Register`, `Competitors & Share`, `KPI & Driver Map`.
 - A risk-adjusted pipeline.
 - Scenario selector at `Drivers!C4`.
 
@@ -365,16 +368,75 @@ The forward assumptions are mine [A]. Each driver's note in the `Drivers` tab ci
 | EV/EBITDA 2027E | 10.0x |
 | FCF yield 2027E | 8.1% |
 | Dividend yield (Q1'27 dividend $0.55, +3.8% [Z12]) | 2.7% |
-| Exit, Dec-29 | 15x P/E and 11x EV/EBITDA on 2030E → $134; IRR **21.3%** |
+| Exit, Dec-29 | 15x P/E and 11x EV/EBITDA on 2030E → $131; IRR **20.4%** |
 | No re-rating (exit at ~12x) | IRR ~**13%** |
 | Exit-multiple sensitivity | ±1x P/E ≈ ±$9 on the P/E leg, ±$4.6 on the averaged exit price, about ±1.3pp of IRR |
-| DCF (WACC 8.2%, terminal growth 3.0%) | **$137**. Terminal value is ~80% of EV, so treat the DCF as a cross-check, not the anchor |
+| DCF (WACC 8.2%, terminal growth 3.0%) | **$133**. Terminal value is ~80% of EV, so treat the DCF as a cross-check, not the anchor |
 
 **What you must believe, in order of risk [A]:**
-1. **US dermatology stops falling by 2028.** In the Base case, US companion-animal growth recovers from −9% (2026E) to −1.6% (2027E) and +2.5% (2028E).
+1. **Dermatology declines slow down.** Apoquel falls −10% / −6% / −3% in 2027–29 and Cytopoint −8% / −4% / −1%. US companion animal still recovers from −9% (2026E) to about 0% (2027E) and +3% (2028E), because diagnostics, OA mAbs and launches offset dermatology.
 2. **Net price returns to +2–2.5% in the US.** Historically it ran +4–6%; Q3'26 was −1%.
-3. **The pipeline produces ~$1B of risk-adjusted revenue by 2030** (8.9% of sales), net of cannibalization. Lenivia/Portela US and Convenia RTU are the near-term pieces [Z7, Z8]. The rest are undisclosed programs.
+3. **The pipeline produces ~$0.9B of risk-adjusted revenue by 2030** (8.3% of sales), net of cannibalization. Lenivia/Portela US and Convenia RTU are the near-term pieces [Z7, Z8]. The rest are undisclosed programs.
 4. **Buybacks continue at ~60% of FCF after dividends** and retire ~12% of shares over 2027–30.
+
+---
+
+## 9A. By drug: franchises, patent walls, pipeline and market share
+
+**The uncomfortable part first.** [Certain] Zoetis does not report revenue by drug in any SEC filing. The by-drug numbers come from three sources:
+- the 10-K "top products as % of revenue" disclosure;
+- franchise totals given on the FY24, FY25 and Q3'26 calls [T];
+- subtraction, e.g. Cytopoint = key dermatology − Apoquel [D].
+
+Every cell in the `Drug Build` tab carries one of those tags. Anything marked [A] is mine.
+
+**Franchise history ($M) [Z][T][D]:**
+
+| Drug / franchise | 2021 | 2022 | 2023 | 2024 | 2025 | 2026E | Basis |
+|---|---|---|---|---|---|---|---|
+| Simparica (incl. Trio) | 778 | 970 | 1,111 | 1,400 | 1,515 | 1,530 | 10-K % × revenue; FY24 call; 2026E Q3 run-rate [A] |
+| Apoquel (tablet + chewable) | 778 | 808 | 854 | 1,018 | 1,136 | 975 | 10-K %; 2026E [A] on dermatology −13.5% in 9M |
+| Cytopoint | 378 | 494 | 548 | 622 | 564 | 487 | key derm − Apoquel [D]; 2021–22 [A] |
+| OA pain mAbs (Librela + Solensia) | 30 | 120 | 323 | 581 | 568 | 575 | calls [T]; 2021–22 [A] |
+| Diagnostics | 374 | 353 | 376 | 386 | 434 | 490 | 10-K category [Z] |
+| Other companion animal (residual) | 2,351 | 2,458 | 2,364 | 2,271 | 2,370 | 2,245 | segment total − above [D] |
+
+**Category table, which is disclosed [Z]:**
+- Dermatology fell **−13.5%** in 9M'26 ($1,145M vs $1,324M).
+- Parasiticides **+3.7%**.
+- Vaccines **+8.1%**.
+- Medicated feed additives went from $420M (2021) to $27M (2025) after the Oct-2024 divestiture. That explains most of the 2025 US livestock decline, which the first version read as weakness.
+
+**US patent walls (FDA Green Book, Sections 3 and 4) [FDA]:**
+
+| Molecule (owner) | Earliest live listed patent | Latest | Read |
+|---|---|---|---|
+| oclacitinib – Apoquel (ZTS) | Apr-2030 | Jul-2033 (chewable Sep-2041) | First listed patent expired Jun-2019 and new chemical entity (NCE) exclusivity ended May-2018: the wall is the 2030–33 patents |
+| sarolaner – Simparica / Trio / Rev Plus (ZTS) | Mar-2032 | Aug-2033 (Trio Feb-2041) | Latest-protected isoxazoline in the class |
+| fluralaner – Bravecto (MRK) | **Jun-2027** | Feb-2035 / Quantum Jan-2040 | Merck's 10-K confirms a 2027 US compound expiry [MRK] |
+| afoxolaner – NexGard (BI) | **Dec-2026** | Jan-2033 | Next patents Jan/Jun-2028 |
+| lotilaner – Credelio (ELAN) | Jan-2030 | May-2042 | |
+| ilunocitinib – Zenrelia (ELAN) | Apr-2040 | Apr-2040 | NCE exclusivity to Sep-2029 |
+| maropitant inj. – Cerenia (ZTS) | Jan-2027 | Jan-2027 | Generic risk inside the hold |
+| lokivetmab – Cytopoint; bedinvetmab – Librela (ZTS) | not listed | — | Biologics: Cytopoint is USDA-licensed, so it has no Green Book entry and no biosimilar pathway |
+
+[Likely] **So what.**
+- **Parasiticides.** Zoetis has the longest protection in its class, but its two biggest rivals' molecules can go generic in 2027–28. That is a pricing problem for Simparica inside your hold, not a share problem, and it is why Base has Simparica flat in 2027 and +1% in 2028.
+- **Dermatology.** The position is reversed: Apoquel's wall is 2030–33 and Zenrelia is protected to 2040.
+
+[Certain] The Green Book does not say which patent covers the molecule. That is a question for patent counsel.
+
+**Pipeline register (`Pipeline Register` tab):**
+- Of the **$0.90B** risk-adjusted 2030E pipeline revenue, only **$0.22B (24%)** comes from programs with a real approval or filing: Lenivia US, Portela US and Convenia RTU [FDA][T].
+- **76%** comes from programs where Zoetis names only a therapeutic area (CKD, oncology, cardiology, obesity) or nothing at all [A].
+- Lenivia and Portela are now US-only rows. Their international sales already sit in the OA mAb line, so the old split double counted.
+
+**Share of the listed peer pool (Zoetis + Merck Animal Health + Elanco) [Z][MRK][E2]:**
+- **Companion animal:** Zoetis's share went from 50% (2021) to 58% (2025), then **54% in 9M'26**. Elanco Pet Health took it from 20% to 23%.
+- **Simparica vs Bravecto:** Simparica's share of the pair rose from 49% (2022) to 57% (2025). It is still winning the isoxazoline fight on volume.
+- **Diagnostics:** Zoetis is ~11% of a Zoetis + IDEXX recurring diagnostics pool [I1].
+
+[Certain] Boehringer Ingelheim (NexGard) is not an SEC filer and is excluded. These are shares of the listed pool, not of the market.
 
 ---
 
@@ -387,7 +449,9 @@ The forward assumptions are mine [A]. Each driver's note in the `Drivers` tab ci
 5. **Refinancing and the convertible.** $2.1B of 2027–28 maturities. The convertible doesn't dilute unless the stock goes above $148.20 [Z6].
 6. **Litigation.** The securities class action is at the amended-complaint stage [Z6].
 7. **Livestock cycle.** 9M'26 livestock was helped by New World screwworm demand and beef economics [Z6, Z8]. Both can fade.
-8. **Accounting comparability.** The fiscal-year-alignment restatement of 2024–25 will change the comparison base [Z6, Z9].
+8. **Generic fluralaner (Bravecto, US patent Jun-2027) and afoxolaner (NexGard, Dec-2026/2028) reset isoxazoline pricing** while Simparica is still protected [FDA][MRK]. Bear has Simparica −3% / −5% in 2027–28.
+9. **Apoquel patent challenge.** NCE exclusivity ended in 2018, so any generic filing aimed at the 2030–31 patents would pull the cliff forward. Bear assumes US loss of exclusivity (LOE) in 2029 [FDA].
+10. **Accounting comparability.** The fiscal-year-alignment restatement of 2024–25 will change the comparison base [Z6, Z9].
 
 ---
 
@@ -398,7 +462,9 @@ The forward assumptions are mine [A]. Each driver's note in the `Drivers` tab ci
   - Elanco's Befrena full launch and Credelio Quattro EU launch [E1]
   - Zoetis's Convenia RTU for Dogs becomes available in the US [Z7]
 - **2027:** Lenivia/Portela US approvals [A on timing]. The Q3'26 release says "select approvals anticipated in 2027 now expected in Q4 2026" [Z7].
+- **Jan-2027:** last listed Cerenia injectable patent expires [FDA].
 - **Early 2027:** Neogen genomics deal closes [Z6].
+- **Jun-2027:** Bravecto's (fluralaner) US compound patent expires. Watch for generic filings and Merck/BI pricing commentary [FDA][MRK].
 - **Sep-2027:** $750M notes mature [Z6].
 - **Each quarter:** the dermatology revenue line in the 10-Q product table [Z6]. That one line drives the whole thesis.
 
@@ -442,6 +508,10 @@ What this stock is: cash flow plus a turnaround. You are paid for the low multip
 - [C2] Chewy 10-K FY2025, filed 25-Mar-2026. Acc. 0001766502-26-000034 (cites Packaged Facts and APPA)
 
 **Other**
+- [FDA] FDA CVM Green Book, Section 3 (patent information) and Section 4 (exclusivity periods), Excel exports from `animaldrugsatfda.fda.gov`, downloaded 22-Dec-2026. Extracts are in `data/fda_greenbook_*.csv`.
+- [MRK] Merck & Co. (CIK 310158) 10-K FY2021–FY2025 (Animal Health segment sales, Bravecto disclosure, patent table) and 10-Q Q3 2026, SEC EDGAR
+- [T] Zoetis earnings-call transcripts (FY24, FY25, Q3'26) via Carbon Arc document archive. Figures are logged in `data/mgmt_commentary_transcripts.md`
+- [D] Derived arithmetically from a disclosed figure (e.g. 10-K % of revenue × revenue)
 - [CA] Carbon Arc consumer card-panel insights 765/766: US veterinary services category and Chewy, data through Q3'26 (pulled 17-Dec-2026)
 - [M] Market prices, Liqn Connect quotes, 21-Dec-2026: ZTS $80.15, ELAN $27.09 (marked stale), IDXX $709.36, CHWY $26.45
 - [A] Analyst estimate or judgement (mine), including all model projections

@@ -37,7 +37,7 @@ def grab(path):
     rt = wb["Returns (3Y)"]
     out["_ret"] = {rt[f"A{r}"].value: rt[f"C{r}"].value for r in range(5, 31) if rt[f"A{r}"].value}
     out["_dcf"] = wb["DCF Inputs"]["C32"].value
-    out["_checks"] = (wb["Summary"]["B29"].value, wb["Summary"]["B30"].value)
+    out["_checks"] = (wb["Summary"]["B29"].value, wb["Summary"]["B30"].value, wb["Summary"]["B31"].value)
     errs = []
     for ws in wb.worksheets:
         for row in ws.iter_rows():
@@ -72,10 +72,12 @@ for key, fmt in (("Exit price used (average of methods)", EPS), ("Total value at
 rows.append({"name": "DCF value per share", "year": "Dec-26", "vals": [res[t]["_dcf"] for t in ("bear", "base", "bull")],
              "fmt": EPS})
 notes = [
+    "Revenue method = by-drug bottom-up (Drivers!C6=2): companion-animal base built from Drug Build growth and US "
+    "generic-erosion inputs; segment driver rows kept as a cross-check.",
     "Bear: US visits -3%/-2.5%/-1.5%, price/mix -1% to +1.5%, derm/paras share loss -5%/-3.5%/-2%, pipeline PoS -25pp, "
-    "GM ~70.5%, SG&A 27% (promo war), exit 11x P/E / 8.5x EBITDA.",
+    "GM ~70.5%, SG&A 27% (promo war), exit 11x P/E / 8.5x EBITDA. By-drug: Apoquel -15%/-10%/-6% and US LOE 2029; Simparica -3%/-5% on generic fluralaner/afoxolaner pricing; Cytopoint -15% (Befrena).",
     "Base: visits -2%/-1%/-0.5%, price/mix 1% rising to 2.5%, share loss -3%/-2%/-1%, pipeline at our PoS, no AI revenue, "
-    "20bps AI cost saves by 2031, exit 15x / 11x.",
+    "20bps AI cost saves by 2031, exit 15x / 11x. By-drug: Apoquel -10%/-6%/-3%, US LOE 2031; Simparica flat 2027 then +1-3.5%; OA mAbs +2-5%; Dx +6-7%.",
     "Bull: visits -1%/0/+1%, price 2-3.5%, share loss fades in 2028, AI pulls 2029+ launches forward 1 yr and +5pp PoS, "
     "40bps cost saves, exit 19x / 14x.",
 ]

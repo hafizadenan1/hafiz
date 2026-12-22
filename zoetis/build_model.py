@@ -211,8 +211,8 @@ RAMP_RNG = "$C$4:$H$4"
 
 PROD = [
     ("Dermatology lifecycle/defence (not disclosed - est.)", 2027, 450, .90, .45, .65),
-    ("Lenivia - US (approved EU/CA/GB/CH; US timing est.)", 2027, 300, .85, .35, .70),
-    ("Portela (approved EU/CA/GB/CH; US timing est.)", 2027, 150, .85, .30, .60),
+    ("Lenivia - US only (approved EU/CA/GB/CH; US 2027 per Q3'26 call)", 2027, 210, .85, .35, 1.0),
+    ("Portela - US only (approved EU/CA/GB/CH; US timing n.d.)", 2028, 90, .80, .30, 1.0),
     ("Parasiticide lifecycle (not disclosed - est.)", 2027, 250, .90, .40, .40),
     ("Convenia RTU for Dogs (FDA Oct-26, avail. Q1'27)", 2027, 150, .80, .30, .50),
     ("Next-gen JAK / Apoquel lifecycle", 2028, 200, .70, .50, .60),
@@ -400,7 +400,7 @@ for rr in (AI_PCT, AI_COST):
 
 # Franchise build (share of CA base business) -------------------------------
 row += 1
-year_header(rv, row, "Franchise build (share of CA base business)", "% / $M")
+year_header(rv, row, "Legacy top-down franchise split (cross-check only; superseded by Drug Build tab)", "% / $M")
 row += 1
 FR = [  # name, shares 2025..2031
     ("Simparica franchise (Simparica, Simparica Trio)", [.231, .245, .25, .253, .255, .255, .255]),
@@ -457,8 +457,8 @@ for y in FY[1:]:
     c, p = COL[y], COL[y - 1]
     put(rv, f"{c}{row}", f"={c}{KEYDERM}/{p}{KEYDERM}-1", PCT)
 row += 2
-LS_SP = [("Cattle", .55), ("Swine", .15), ("Poultry", .13), ("Fish", .08), ("Sheep & other", .09)]
-section(rv, row, "Livestock by species (share of livestock, estimate)")
+LS_SP = [("Cattle", .540), ("Swine", .169), ("Poultry", .156), ("Fish", .103), ("Sheep & other", .032)]
+section(rv, row, "Livestock by species (FY25 actual mix [Z] held constant; history in Drug Build)")
 row += 1
 for nm, s in LS_SP:
     label(rv, row, nm, "$M", indent=1)
@@ -1012,6 +1012,10 @@ if SCEN_VALUES:
         put(sc, f"A{rr}", t, font=F_NOTE)
         rr += 1
 
+# ---------------------------------------------------------------- Drug build, patents, pipeline register, competitors, KPI map
+import drug_tabs  # noqa: E402
+DT = drug_tabs.build(globals())
+
 # ---------------------------------------------------------------- Summary (first tab)
 sm = wb.create_sheet("Summary", 0)
 sm.sheet_view.showGridLines = False
@@ -1060,6 +1064,10 @@ put(sm, f"A{r+1}", "Balance sheet balances (sum of |check| 2026-31)")
 put(sm, f"B{r+1}", f"=SUMPRODUCT(ABS('Balance Sheet'!{COL[2026]}{B['chk']}:{COL[2031]}{B['chk']}))", NUM)
 put(sm, f"A{r+2}", "Franchise build ties to segment build")
 put(sm, f"B{r+2}", f"=SUMPRODUCT(ABS('Revenue Model'!{COL[2025]}{CHK1+1}:{COL[2031]}{CHK1+1}))", NUM)
+put(sm, f"A{r+3}", "Drug build ties to segment history 2026 + category table ties to reported revenue")
+put(sm, f"B{r+3}", f"={DT['drug_chk']}+SUMPRODUCT(ABS('Drug Build'!C{DT['cat_chk']}:G{DT['cat_chk']}))+ABS('Drug Build'!O{DT['cat_chk']})+ABS('Drug Build'!P{DT['cat_chk']})", NUM)
+put(sm, "D4", "Revenue method", font=F_BOLD)
+put(sm, "E4", "=Drivers!D6", font=F_BOLD, fill=FILL_KEY)
 r += 4
 put(sm, f"A{r}", "Colour code: blue = input, black = formula, green = link to another tab, yellow fill = input cell, "
                  "green fill = key output.", font=F_NOTE)
@@ -1068,7 +1076,7 @@ put(sm, f"A{r+1}", "Data: Zoetis Q1-Q3'26 calls & FY26 guide (via Carbon Arc doc
     font=F_NOTE)
 
 for ws in wb.worksheets:
-    ws.freeze_panes = "C5" if ws.title not in ("Summary", "Alt Data", "Returns (3Y)", "Scenarios", "Pipeline & AI") else None
+    ws.freeze_panes = "C5" if ws.title not in ("Summary", "Alt Data", "Returns (3Y)", "Scenarios", "Pipeline & AI", "Patents & Exclusivity", "Pipeline Register", "Competitors & Share", "KPI & Driver Map") else None
 
 wb.save(OUT)
 print("saved", OUT, "TOTREV row", TOTREV)
