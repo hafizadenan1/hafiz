@@ -754,7 +754,7 @@ section(ac, 27, "C. The clock", 8)
 header(ac, 28, ["Event", "Date", "Why it matters"])
 for i, (a, b, c_) in enumerate([
     ("Elliott disclosure", "22-Dec-26", "Position is mostly instruments: it can be unwound quietly. SIX disclosure rules show threshold crossings"),
-    ("Agenda-item deadline", "~late Jan-27", "Holders of >=0.5% can table AGM items at least 90 days ahead (Articles, 17-Dec-26). Last AGM was 21-Apr-26, so late January is my estimate"),
+    ("Agenda-item deadline", "20-Jan-27", "Registered holders of >=0.5% can table AGM items (2026 proxy). Elliott's 0.573% in shares just clears it; its derivatives do not count. Rival director nominees: 22-Feb-27"),
     ("Q4'26 results", "mid-Feb-27", "FY27 guide, Building Envelope price-cost, new buyback authorisation. First real test"),
     ("AGM", "~Apr-27 (est.)", "Whole board elected annually by majority: the vote is Elliott's leverage. 20% voting cap applies until the 2028 AGM"),
     ("Tax Matters Agreement window ends", "23-Jun-27", "Until then no sale (or agreement to sell) of >20% of gross assets, no acquisition of its stock, buybacks only inside an IRS safe harbour, unless Holcim accepts a ruling/opinion or consents at its sole discretion. Indemnity applies regardless (TMA s.4.2, 5.1)"),

@@ -17,13 +17,14 @@
 
 2. **The break-up story is worth less than it sounds, and it can't happen soon. [Likely]**
    - Selling Building Envelope at 9.5x and re-rating the rest to 10x gives **$47** a share in present value, 3% above today [A].
-   - [Certain] The tax agreement from the spin-off bars Amrize from selling, **or agreeing to sell**, more than 20% of its gross assets until **23-Jun-2027** [A13]. Roofing is ~29% of book assets [D].
+   - [Certain] The tax agreement from the spin-off bars Amrize from selling, **or agreeing to sell**, more than 20% of its gross assets until **23-Jun-2027** [A13]. Roofing is ~29% of book assets [D], but the test uses fair value at the spin date, where I get roughly 20% [A]. [Likely] It is caught, but it is close.
    - [Certain] The only way round it is a tax ruling or opinion satisfactory to Holcim, or Holcim's consent, which it can refuse at its "sole and absolute discretion". Amrize still owes the indemnity either way [A13].
    - So a sale most likely signs in H2 2027 and closes in 2028 [A].
 
 3. **Elliott's stake is mostly not shares. [Certain that it was reported, secondary source]**
    - The 22-Dec notice shows 3.26%: **0.573% in shares and 2.687% through financial instruments** [P1]. That is about $140M of stock and $655M of derivative exposure [D].
    - There are no public demands yet, only a statement that value isn't reflected and that it will talk to the board [P1].
+   - [Certain] Only registered shares count for AGM proposals, and the threshold is 0.5% [A12]. Elliott's 0.573% in shares is just enough. [Guessing] That looks deliberate, so watch the **20-Jan-2027** agenda deadline.
    - Derivatives can be unwound quickly. Don't treat this as a holder committed for five years.
 
 **You are asking the wrong question.** "Is Elliott right?" matters less than "does roofing EBITDA turn before Elliott's window opens?" If it does, you don't need Elliott. If it doesn't, Elliott is selling a trough asset.
@@ -149,7 +150,7 @@ Seven calls with distributors and contractors, 7-Oct to 11-Nov-2026 [CA]. Treat 
 
 - **On the buyback, don't confuse accretion with value.** At 18x earnings the earnings yield is 5.1% and after-tax debt costs 4.2%. Borrowing to buy at that gap adds 2% to EPS and lifts leverage by most of a turn.
 - **On the roofing sale, the seller's history matters.** Holcim paid $3.4B for Firestone [P3] and about $2.6B for Malarkey and Duro-Last combined ([Guessing]: those two are from memory, not verified). A sale at 9.5x of 2028E EBITDA brings ~$6.5B, a little above cost. But it is about $0.8B below the segment's $7.4B of book assets [D], so a write-down is possible.
-- **The new CFO, Samuel Poletti, ran M&A at Holcim when it assembled the roofing unit** [A8]. He now helps decide whether that unit should be sold.
+- **The new CFO, Samuel Poletti, ran M&A at Holcim when it assembled the roofing unit** [A8]. He also signed the Tax Matters Agreement for Amrize [A13]. He now helps decide whether that unit should be sold.
 
 ### Sum of the parts on 2027E [A]
 
@@ -168,9 +169,10 @@ Seven calls with distributors and contractors, 7-Oct to 11-Nov-2026 [CA]. Treat 
 
 | Date | Event | Why it matters |
 |---|---|---|
-| ~Late Jan-27 [A] | AGM agenda deadline | Holders of 0.5% or more can table items at least 90 days ahead [A6]. The first real test of intent |
+| **20-Jan-27** | AGM agenda deadline | Registered holders of 0.5% or more can table items [A6, A12]. The first real test of intent |
 | Mid-Feb-27 [A] | Q4'26 results, FY27 guide | Roofing price-cost, any new buyback |
-| ~Apr-27 [A] | AGM | The whole board is elected every year. That is Elliott's leverage |
+| 22-Feb-27 | Deadline to notify rival director nominees | US proxy rules [A12] |
+| ~20-Apr-27 [A] | AGM | The whole board is elected every year. That is Elliott's leverage |
 | 23-Jun-27 | Tax restriction window ends [A13] | Roofing sale or takeover can be signed |
 | 2028 AGM | 20% voting cap expires [A6] | Until then a hostile bid is hard |
 
@@ -186,6 +188,8 @@ I read section 4.2 [A13]. Until 23-Jun-2027, without Holcim's sign-off, Amrize m
 **Where the drafting and the headline diverge.** Commentary treats "sell roofing" as a decision for Amrize's board. Until June it is also a decision for **Holcim**, a former parent that keeps the indemnity and gains nothing from saying yes.
 
 The definition of a disqualifying action even reaches "negotiations", if they would harm the tax treatment.
+
+**How close is the 20% test? [Guessing on the values]** Group enterprise value at the spin was about $33B. Roofing at 9x its $732M of 2025 EBITDA is $6.6B, or **20%**. At 8x it is 18% and at 10x it is 22%. Selling a slice, such as shingles alone, could pass the group test. A second 20% test applies to each protected business, and the exhibit listing them was not filed.
 
 **Ask US tax counsel:** does Building Envelope exceed 20% at spin-date fair value, and would a public strategic review with no signed deal count as a breach?
 
