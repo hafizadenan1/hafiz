@@ -1,0 +1,10 @@
+Company,Ticker,Price,Shares (M),Mkt cap,Net debt + NCI,EV,TTM EBITDA,2026E EBITDA,EV/TTM,EV/26E,Basis
+Vulcan Materials,VMC,286.7,129.5,37127.65,4533,41660.65,2326,2400,17.91,17.36,Aggregates. Guide ~$2.4B
+Martin Marietta (pro forma LNA)*,MLM,565.68,71.1,40219.85,12685,52904.85,2910,2910,18.18,18.18,"Aggregates + lime. Guide $2,475M + ~$435M to annualise LNA (from 41 days of LNA cash gross profit $77M, less Q4 already in guide). My derivation; as-reported would show 21x"
+CRH (as reported),CRH,89.1,666.9,59420.79,16472,75892.79,7942,7900,9.56,9.61,Diversified. TTM = FY25 $7.7B (rounded in release) + 9M'26 - 9M'25. Net debt is before the $8.5B Arcosa close; adding it with ~$450M more EBITDA gives ~10x*
+Eagle Materials,EXP,171,30.75,5258.25,1533,6791.25,719,719,9.45,9.45,US cement + wallboard. FY ends March; TTM used for both
+Knife River,KNF,53.02,56.8,3011.54,1452,4463.54,499,490,8.94,9.11,"Aggregates-led, Northwest/Central. Guide $475-505M"
+Carlisle,CSL,399.68,39.6,15827.33,2346,18173.33,1244,1265,14.61,14.37,"Commercial roofing pure play. 26E = 9M + Q4 at HSD growth, flat margin (company outlook)*"
+Owens Corning,OC,130.88,78.7,10300.26,4712,15012.26,1880,1749,7.99,8.58,"Shingles, insulation, doors. 26E = 9M + Q4 guide mid ($2.1B at 11%)*"
+Amrize (Sep-26 net debt + Oct buyback),AMRZ,45.87,531,24356.97,5799,30155.97,3033,3001,9.94,10.05,"Like-for-like with peers (all on September balance sheets): $5,549M + $250M spent finishing the buyback in October"
+Amrize (YE26E net debt),AMRZ,45.87,531,24356.97,4288.77,28645.74,3033,3001,9.44,9.55,
