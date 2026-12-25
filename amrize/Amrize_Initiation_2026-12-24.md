@@ -149,7 +149,7 @@ Seven calls with distributors and contractors, 7-Oct to 11-Nov-2026 [CA]. Treat 
 | Whole company sold at Summit's ~11.7x | $59 (+30%) | Needs a buyer with ~$36B, antitrust clearance and the tax window closed |
 
 - **On the buyback, don't confuse accretion with value.** At 18x earnings the earnings yield is 5.1% and after-tax debt costs 4.2%. Borrowing to buy at that gap adds 2% to EPS and lifts leverage by most of a turn.
-- **On the roofing sale, the seller's history matters.** Holcim paid $3.4B for Firestone [P3] and about $2.6B for Malarkey and Duro-Last combined ([Guessing]: those two are from memory, not verified). A sale at 9.5x of 2028E EBITDA brings ~$6.5B, a little above cost. But it is about $0.8B below the segment's $7.4B of book assets [D], so a write-down is possible.
+- **On the roofing sale, the seller's history matters.** Holcim paid $3.4B for Firestone [P3] and about $2.6B for Malarkey ($1.35B) and Duro-Last ($1.29B) combined [press reports of the deals, checked 25-Dec]. A sale at 9.5x of 2028E EBITDA brings ~$6.5B, a little above cost. But it is about $0.8B below the segment's $7.4B of book assets [D], so a write-down is possible.
 - **The new CFO, Samuel Poletti, ran M&A at Holcim when it assembled the roofing unit** [A8]. He also signed the Tax Matters Agreement for Amrize [A13]. He now helps decide whether that unit should be sold.
 
 ### Sum of the parts on 2027E [A]
@@ -313,7 +313,6 @@ Three things to reconcile yourself:
 - Elliott's actual SIX notice, any letter or its entry price. The news sites were blocked from this environment.
 - Aggregates, cement and Malarkey/Elevate profit by line. Not disclosed.
 - The tax basis of Building Envelope. My $4.5B is a placeholder.
-- Purchase prices for Malarkey and Duro-Last (from memory).
 - Bigdata.com returned nothing because the account is out of credits.
 
 ## Your one thing to test this week

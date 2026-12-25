@@ -713,7 +713,7 @@ for i, (lab, v, f) in enumerate(SL):
         put(so, f"{c}{rr}", v[j] if isinstance(v, tuple) else v.format(c=c), f, bold=lab.startswith("Present"), fill=FILL_KEY if lab.startswith("Present") else None)
 label(so, 50, "Multiple the remaining business needs for you to break even today (mid sale)"); put(so, "D50", f"=(Summary!B5*1.12^1.25*{BS}{COL[E26]}{B['she']}-D41-D45-G22-G23)/({TOT28}-{BE28}-D42)", MULT, bold=True, fill=FILL_KEY)
 label(so, 51, "Memo: capital put into Building Envelope 2021-23 (est.)"); put(so, "C51", 6040, NUM)
-note(so, "D51", "Firestone $3.4B [press] + Malarkey ~$1.35B + Duro-Last ~$1.29B [the last two are from memory; verify]")
+note(so, "D51", "Firestone $3.4B [press] + Malarkey ~$1.35B + Duro-Last ~$1.29B [press, checked 25-Dec-26]")
 label(so, 52, "Memo: mid sale price / capital invested"); put(so, "C52", "=D37/C51", '0.00"x"')
 label(so, 53, "Memo: BE segment assets Sep-26, and gap to mid proceeds"); put(so, "C53", 7383, NUM); put(so, "D53", "=C53-D37", NUM)
 label(so, 54, "Memo: whole-company takeout at Summit's multiple, per share"); put(so, "C54", f"=(Peers!E24*$C$20+$G$22+$G$23)/{BS}{COL[E26]}{B['she']}", EPS); put(so, "D54", "=C54/Summary!B5-1", PCT)
