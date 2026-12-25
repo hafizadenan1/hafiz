@@ -37,15 +37,17 @@
 |---|---|---|---|
 | Probability [A] | 30% | 50% | 20% |
 | Adj. EBITDA 2027E ($M) | 2,690 | 3,124 | 3,362 |
-| Adj. EBITDA 2030E ($M) | 2,753 | 3,872 | 4,509 |
-| Roofing margin 2030E | 15.5% | 20.5% | 23.0% |
-| Adj. EPS 2027E / 2030E | $2.01 / $2.21 | $2.57 / $3.89 | $3.01 / $5.29 |
+| Adj. EBITDA 2030E ($M) | 2,753 | 3,872 | 4,428 |
+| Roofing margin 2030E | 15.5% | 20.5% | 22.4% |
+| Adj. EPS 2027E / 2030E | $2.01 / $2.21 | $2.57 / $3.89 | $2.92 / $4.89 |
 | Exit multiple (EV/EBITDA, P/E) | 8.0x, 13x | 9.5x, 16.5x | 10.5x, 18x |
-| Exit price, Dec-29 | $33 | $66 | $95 |
-| 3-year IRR incl. dividends | **−9.5%** | **13.8%** | **28.4%** |
-| Entry price for a 20% IRR | $20 | **$39** | $56 |
+| Exit price, Dec-29 | $33 | $66 | $89 |
+| 3-year IRR incl. dividends | **−9.5%** | **13.8%** | **25.5%** |
+| Entry price for a 20% IRR | $20 | **$39** | $52 |
 
-The probability-weighted IRR is about **10%**. That does not clear a 15–20% hurdle for a stock with 36% volatility [M].
+All three cases are now shown **without** Elliott. Bull used to include $80M of activist cost work and a $2.5B levered buyback (28.4% IRR). Both now sit behind the activist toggle (section 6).
+
+The probability-weighted IRR is about **9%**, or 12% if the whole playbook happens. That does not clear a 15–20% hurdle for a stock with 36% volatility [M].
 
 **Why $40.** It is roughly the price at which the Base case earns 20%. The stock closed at **$37.39** on 30-Sep [M]. The good entry was three months ago, and the Elliott headline is part of why it has gone.
 
@@ -151,6 +153,32 @@ Seven calls with distributors and contractors, 7-Oct to 11-Nov-2026 [CA]. Treat 
 - **On the buyback, don't confuse accretion with value.** At 18x earnings the earnings yield is 5.1% and after-tax debt costs 4.2%. Borrowing to buy at that gap adds 2% to EPS and lifts leverage by most of a turn.
 - **On the roofing sale, the seller's history matters.** Holcim paid $3.4B for Firestone [P3] and about $2.6B for Malarkey ($1.35B) and Duro-Last ($1.29B) combined [press reports of the deals, checked 25-Dec]. A sale at 9.5x of 2028E EBITDA brings ~$6.5B, a little above cost. But it is about $0.8B below the segment's $7.4B of book assets [D], so a write-down is possible.
 - **The new CFO, Samuel Poletti, ran M&A at Holcim when it assembled the roofing unit** [A8]. He also signed the Tax Matters Agreement for Amrize [A13]. He now helps decide whether that unit should be sold.
+
+### If the playbook happens: impact on returns [A]
+
+Switch it on at `Drivers!C6`. It runs through the three statements to the exit, not as a per-share add-on.
+
+| 3-year IRR | Bear | Base | Bull | Weighted | Base exit price |
+|---|---|---|---|---|---|
+| 0. Off | −9.5% | 13.8% | 25.5% | 9.1% | $66 |
+| 1. Operate and lever | −7.4% | **16.9%** | 28.9% | 12.0% | $71 |
+| 2. Also sell roofing | −8.4% | **17.2%** | 28.6% | 11.8% | $72 |
+
+**These are returns if Elliott gets everything it is assumed to ask for.** They are not weighted for the chance that it gets nothing.
+
+| Lever, added in this order | Base | Bear |
+|---|---|---|
+| $100M more cost savings, by 2029 | +1.4 pts | +1.7 pts |
+| Half the roofing margin gap to 22%, capped at 1.25 points of margin | +0.4 | +0.7 |
+| Pause $150M of growth capex | +0.2 | +0.2 |
+| Levered buyback to 2.25x, at a 10% premium | +1.1 | **−0.5** |
+| Sell roofing at 9.5x, end-2028 | +0.3 | **−1.0** |
+
+- **It does not make today's price work.** With setting 1 on, a 20% Base IRR still needs $42, not $45.87.
+- **Cost savings are the best lever.** They help in every case. The buyback and the sale only help if you are already right about pricing. Net debt peaks at 1.9x EBITDA in setting 1 and 2.1x in setting 2, against 1.3x with the playbook off.
+- **The roofing sale depends on re-rating.** Without a higher multiple on what is left, setting 2 falls to 14.9%, below setting 1. At an 8.0x sale price it is 15.7%, and at 11.5x it is 19.4%. The sale with no other lever returns 13.5%, less than doing nothing.
+- **The sale price here is $7.3B**, on 2029E EBITDA including the activist margin gain. The $6.5B above uses 2028E without it.
+- **Holding this up:** tax basis ($4.5B), roofing D&A and the PP&E sold are my estimates. The margin cap is judgement. Both buybacks need shareholder votes, because Swiss law limits treasury stock to 10% of capital unless the shares are earmarked for cancellation [A1].
 
 ### Sum of the parts on 2027E [A]
 
@@ -265,7 +293,7 @@ Three things to reconcile yourself:
 - **Cut to zero if** Q1'27 roofing margin is below last year's 11.9%, FY27 EBITDA is guided below $3.0B, or YE26 net debt is above $4.8B.
 - **Hedge.** Amrize moves about 0.9% for each 1% in a rock-and-cement basket. Shorting ~$93 of that basket per $100 long cuts volatility from 36% to 28% [M]. Long Amrize against CRH isolates what you're actually betting on: roofing and Elliott.
 
-**What makes me wrong on the upside.** Roofing prices stick in the spring, cement gets its January increase, and Elliott wins a cost programme and a buyback. That is the Bull case at 28%. I give it one chance in five.
+**What makes me wrong on the upside.** Roofing prices stick in the spring, cement gets its January increase, and Elliott wins a cost programme and a buyback. That is Bull with the playbook on, at 29%. Bull alone is 25.5%, and I give it one chance in five.
 
 ---
 

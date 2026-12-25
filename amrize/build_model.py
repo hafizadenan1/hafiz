@@ -10,6 +10,7 @@ import sys
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter as L
+from openpyxl.worksheet.datavalidation import DataValidation
 
 SCEN = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 OUT = sys.argv[2] if len(sys.argv) > 2 else "AMRZ_model.xlsx"
@@ -139,6 +140,14 @@ put(dr, "D4", '=CHOOSE(C4,"BEAR","BASE","BULL")', font=F_BOLD)
 put(dr, "A5", "Probability weights (Bear / Base / Bull)")
 for c, v in zip("CDE", [0.30, 0.50, 0.20]):
     put(dr, f"{c}5", v, PCT)
+ACT = json.loads(os.environ.get("AMRZ_ACTIVIST", "{}"))  # used by run_scenarios.py: {"master": 0|1|2, "<input key>": value}
+put(dr, "A6", "ACTIVIST PLAYBOOK (0=Off, 1=Operate & lever, 2=Also sell roofing)", font=F_BOLD)
+put(dr, "C6", ACT.get("master", 0))
+for _ref, _list in (("C6", '"0,1,2"'), ("C4", '"1,2,3"')):
+    _dv = DataValidation(type="list", formula1=_list, allow_blank=False, showErrorMessage=True)
+    dr.add_data_validation(_dv); _dv.add(_ref)
+put(dr, "D6", '=CHOOSE(C6+1,"OFF","ON: operate & lever","ON: plus roofing sale")', font=F_BOLD)
+note(dr, "M6", "Flows through the three statements to EPS, leverage and IRR. Lever switches and assumptions are on the Activist Case tab.")
 year_header(dr, 7, "Driver", "unit")
 dr.cell(row=7, column=NOTEC, value="Evidence / rationale").font = F_BOLD
 DRIVERS = [  # key, label, unit, bear, base, bull (2027..2031), rationale
@@ -166,8 +175,8 @@ DRIVERS = [  # key, label, unit, bear, base, bull (2027..2031), rationale
      "Single-ply +6.5% list (Apr+Jul-26) but distributors say Apr/Jun shingle increases largely unwound; mgmt: price-cost positive in 2027"),
     ("be_c", "Building Envelope unit cost inflation", "%", [.03, .02, .018, .018, .018], [.035, .022, .02, .02, .02],
      [.03, .02, .02, .02, .02], "Petroleum-derived inputs, polyiso +4-6% on MDI shortage, freight. CSL cites the same squeeze"),
-    ("asp", "ASPIRE savings, incremental ($M, net)", "$M", [40, 30, 0, 0, 0], [70, 70, 0, 0, 0], [85, 85, 50, 30, 0],
-     "Target $250M through 2028, $80M in 2026 ($73M YTD). Base credits $220M of $250M. Bull adds $80M of activist-led cost work"),
+    ("asp", "ASPIRE savings, incremental ($M, net)", "$M", [40, 30, 0, 0, 0], [70, 70, 0, 0, 0], [85, 85, 0, 0, 0],
+     "Target $250M through 2028, $80M in 2026 ($73M YTD). Base credits $220M of $250M, Bull all of it. Activist cost work sits on the Activist Case tab"),
     ("be_start", "Indiana shingle plant start-up drag, incremental ($M)", "$M", [-20, -5, 5, 5, 5], [-10, 5, 5, 0, 0],
      [-5, 5, 0, 0, 0], "Malarkey plant (Franklin, IN) opens into a destocking shingle market. My estimate"),
     ("corp_g", "Unallocated corporate cost growth", "%", [.03] * 5, [.025] * 5, [0, 0, .02, .02, .02],
@@ -181,8 +190,8 @@ DRIVERS = [  # key, label, unit, bear, base, bull (2027..2031), rationale
      [.082, .079, .076, .074, .073], "FY23-25 7.3-7.7%; 9M'26 8.0%"),
     ("bb_pct", "Buyback % of cash after dividend, M&A and leases", "%", [.5] * 5, [.7] * 5, [1.0] * 5,
      "First $1.0B programme completed 28-Oct-26. No new authorisation disclosed as of 24-Dec-26"),
-    ("lev_bb", "Debt-funded buyback (activist ask), $M", "$M", [0] * 5, [0] * 5, [1500, 1000, 0, 0, 0],
-     "Not announced. Bull only. The Tax Matters Agreement limits repurchases to an IRS safe harbour until 23-Jun-2027"),
+    ("lev_bb", "Debt-funded buyback outside the activist toggle, $M", "$M", [0] * 5, [0] * 5, [0] * 5,
+     "Zero in every scenario: the activist buyback is on the Activist Case tab (it used to sit in Bull). The Tax Matters Agreement limits repurchases to an IRS safe harbour until 23-Jun-2027"),
     ("px_g", "Share price drift used to price buybacks", "%", [0] * 5, [.08] * 5, [.18] * 5, "Mechanical"),
     ("dps_g", "Ordinary DPS growth", "%", [0] * 5, [.05] * 5, [.08] * 5, "$0.11/quarter ordinary since 2026"),
     ("exit_ev", "Exit EV/EBITDA on NTM (Dec-29)", "x", [8.0] * 5, [9.5] * 5, [10.5] * 5,
@@ -210,6 +219,65 @@ for key, lab, unit, bear, base, bull, why in DRIVERS:
 
 def D(k, y):
     return f"Drivers!{COL[y]}{LIVE[k]}"
+
+
+# ================================================================= Activist Case: inputs and row map (formulas that read the statements are written later)
+av = sheet("Activist Case", {"C": 13, "L": 3, "M": 95}, a=66, b=9)
+AV = "'Activist Case'!"
+AIN = [  # key, label, unit, value, rationale
+    ("s1", "Switch: cost programme beyond ASPIRE", "1/0", 1, "Each switch only works when Drivers!C6 is 1 or 2"),
+    ("s2", "Switch: roofing margin recovery", "1/0", 1, ""),
+    ("s3", "Switch: pause growth capex", "1/0", 1, ""),
+    ("s4", "Switch: levered buyback", "1/0", 1, ""),
+    ("s5", "Switch: sell Building Envelope (needs Drivers!C6 = 2)", "1/0", 1, ""),
+    ("run", "Cost programme, run-rate", "$M", 100, "As on Activist Playbook. Corporate cost ~$200M vs $141M in FY24. Booked in the corporate line for simplicity"),
+    ("one", "Cost programme, one-off cash cost", "$M", 100, "Adjusting item: hits cash and GAAP EPS, not adj. EPS"),
+    ("tgt", "Building Envelope target margin", "%", .22, "Roughly FY25's 22.2%"),
+    ("cred", "Share of the margin gap credited to the activist", "%", .50, "My judgement. The rest of the gap is resin, freight and shingle pricing, which a board seat does not fix"),
+    ("cap", "Cap on that credit, margin points", "%", .0125, "Stops the Bear case giving the activist the most credit just because resin and pricing are worst"),
+    ("cut", "Growth capex paused", "$M", 150, "One year only. No growth penalty is modelled, which flatters it slightly"),
+    ("lev", "Target net debt / 2027E EBITDA", "x", 2.25, "Sets the buyback size on the Activist Playbook tab (B13)"),
+    ("prem", "Premium paid on activist buybacks", "%", .10, "Over the model's drifting share price. Ordinary buybacks pay no premium"),
+    ("sx", "Roofing sale multiple, on next year's EBITDA", "x", 9.5, "Mid case on SOTP & Break-up. OC trades at 8.6x, CSL 14.4x"),
+    ("basis", "Tax basis in Building Envelope (estimate, not disclosed)", "$M", 4500, "Biggest unknown in the sale. Each $1B less basis costs $240M"),
+    ("tx", "Tax on gain", "%", .24, ""), ("fee", "Deal and separation cost", "%", .03, ""),
+    ("str", "Stranded corporate cost after the sale", "$M", 50, "As on SOTP & Break-up"),
+    ("bcx", "Building Envelope capex % of its revenue", "%", .03, "10-K segment note: $75M, $77M, $134M in FY23-25 (2.4%, 2.3%, 4.1%)"),
+    ("bda", "Building Envelope D&A % of its revenue", "%", .065, "Estimate: segment D&A is not disclosed. Includes acquired-intangible amortisation"),
+    ("gw", "Goodwill sold", "$M", 4046, "10-Q Q3'26 note 8, filed"),
+    ("ish", "Share of intangibles sold", "%", .85, "Estimate"), ("ppe", "PP&E sold", "$M", 1000, "Estimate, backed out of $7,383M segment assets"),
+    ("liab", "Warranty liabilities that go with it", "$M", 580, "$489M extended-warranty contracts + $91M accrual"),
+    ("rev", "Re-rating of what is left: EV/EBITDA", "x", .5, "SOTP & Break-up uses 10.0x for the remainder vs 9.5x for the group. Set to 0 to remove"),
+    ("rpe", "Re-rating of what is left: P/E", "x", .9, "Same proportion on a 16.5x P/E"),
+]
+A0 = 46  # first input row
+AR = {k: A0 + i for i, (k, *_) in enumerate(AIN)}
+section(av, A0 - 2, "C. Switches and assumptions", LASTC)
+header(av, A0 - 1, ["Input", "unit", "Input", "In force"])
+for k, lab, u, v, why in AIN:
+    rr = AR[k]
+    label(av, rr, lab, u, indent=1); put(av, f"C{rr}", ACT.get(k, v), {"$M": NUM, "%": PCT, "x": '0.00"x"', "1/0": "0"}[u]); note(av, f"M{rr}", why)
+    if u == "1/0":
+        put(av, f"D{rr}", f"=IF(Drivers!$C$6>={2 if k == 's5' else 1},C{rr},0)", "0", bold=True, fill=FILL_KEY)
+AY = layout(av, A0 + len(AIN) + 2, ["D. What flows into the statements", ("ph1", "Cost programme phasing (cumulative)", "%", 0), ("oph", "One-off cost phasing", "%", 0), ("ph2", "Margin recovery phasing (cumulative)", "%", 0),
+    ("ph3", "Capex pause phasing", "%", 0), ("ph4", "Levered buyback phasing", "%", 0), None,
+    ("sav", "Cost savings in EBITDA (level)", "$M", 0), ("onec", "One-off cost", "$M", 0), ("beu", "Extra Building Envelope EBITDA (level)", "$M", 0), ("capx", "Capex saved", "$M", 0),
+    ("lbb", "Levered buyback", "$M", 0), None,
+    "Sale of Building Envelope, modelled as closing 31-Dec-2028", ("cl", "Closing year flag", "1/0", 0), ("sold", "Business gone flag", "1/0", 0), ("gross", "Gross price", "$M", 0), ("stax", "Tax on gain", "$M", 0),
+    ("sfee", "Deal and separation cost", "$M", 0), ("snet", "Net proceeds", "$M", 1), ("sar", "Receivables sold", "$M", 0), ("sinv", "Inventories sold", "$M", 0), ("sap", "Payables sold", "$M", 0),
+    ("sint", "Intangibles sold", "$M", 0), ("book", "Net book value sold", "$M", 0), ("gain", "Accounting gain / (loss) after tax", "$M", 0), ("pbb", "Buyback from proceeds, up to the leverage cap", "$M", 0)])
+
+
+def AI(k):
+    return f"{AV}$C${AR[k]}"
+
+
+def AS(k):
+    return f"{AV}$D${AR[k]}"
+
+
+def AF(k, y):
+    return f"{AV}{COL[y]}{AY[k]}"
 
 
 # ================================================================= Quarterly
@@ -312,7 +380,7 @@ R = layout(rv, 5, [
     ("ao", "Aggregates & other revenue", "$M", 1), None,
     ("ip", "Interproduct elimination", "$M", 0), ("ipp", "% of gross BM revenue", "%", 0), ("marev", "Cumulative bolt-on revenue", "$M", 0),
     ("bm", "Building Materials revenue", "$M", 1), ("bmg", "growth", "%", 0), None,
-    "Building Envelope", ("be", "Building Envelope revenue", "$M", 1), ("beg", "growth", "%", 0), None,
+    "Building Envelope", ("be0", "Building Envelope, before any sale", "$M", 0), ("be", "Building Envelope revenue", "$M", 1), ("beg", "growth", "%", 0), None,
     ("tot", "TOTAL REVENUE", "$M", 1), ("totg", "growth", "%", 0), ("bmix", "Building Envelope % of revenue", "%", 0)])
 H_REV = {"ct": [24.4, 22.6, 22.4, 22.9], "cp": [160.48, 170.21, 170.05, 171.13], "at": [128.9, 119.8, 118.9, 123.3],
          "ap": [12.16, 13.35, 14.06, 14.81], "cem": [4561, 4481, 4389, 4590], "ao": [4671, 4446, 4665, 4965]}
@@ -353,13 +421,17 @@ for y in YEARS:
         put(rv, f"{c}{X['ip']}", f"=-{c}{X['ipp']}*({c}{X['cem']}+{c}{X['ao']})", NUM)
         put(rv, f"{c}{X['marev']}", f"={p}{X['marev']}+{D('ma', y)}/{D('ma_x', y)}/0.25", NUM)
         put(rv, f"{c}{X['bm']}", f"={c}{X['cem']}+{c}{X['ao']}+{c}{X['ip']}+{c}{X['marev']}", NUM, bold=True)
-        put(rv, f"{c}{X['be']}", f"={p}{X['be']}*(1+{D('be_v', y)})*(1+{D('be_p', y)})", NUM, bold=True)
+        put(rv, f"{c}{X['be0']}", f"={p}{X['be0']}*(1+{D('be_v', y)})*(1+{D('be_p', y)})", NUM)
+        put(rv, f"{c}{X['be']}", f"={c}{X['be0']}*(1-{AF('sold', y)})", NUM, bold=True)
+    if y <= E26:
+        put(rv, f"{c}{X['be0']}", f"={c}{X['be']}", NUM)
     put(rv, f"{c}{X['cown']}", f"={c}{X['ct']}*{c}{X['cp']}", NUM)
     put(rv, f"{c}{X['agg']}", f"={c}{X['at']}*{c}{X['ap']}", NUM)
     put(rv, f"{c}{X['tot']}", f"={c}{X['bm']}+{c}{X['be']}", NUM, bold=True, fill=FILL_KEY)
     put(rv, f"{c}{X['bmix']}", f"={c}{X['be']}/{c}{X['tot']}", PCT)
     if p:
-        g("bmg", "bm"); g("beg", "be"); g("totg", "tot")
+        g("bmg", "bm"); g("totg", "tot")
+        put(rv, f"{c}{X['beg']}", f"=IF({p}{X['be']}=0,0,{c}{X['be']}/{p}{X['be']}-1)", PCT)
 note(rv, f"M{R['cpg']}", "The key fact: cement price growth went from +6.1% to about zero, and margin followed.")
 note(rv, f"M{R['marev']}", "Bolt-ons enter at 25% EBITDA margin (my estimate), full-year contribution in the year of spend.")
 note(rv, f"M{R['cem']}", "2026E product lines: 9M'26 filed (cement 3,530; aggregates & other 3,679) + Q4 estimate; elimination is the balancing item.")
@@ -382,9 +454,9 @@ S = layout(sg, 5, [
     ("bmm", "margin", "%", 0), ("bpc", "Price less cost inflation", "$M", 0), None,
     "Building Envelope", ("e0", "Prior-year EBITDA", "$M", 0), ("epx", "+ Price", "$M", 0), ("evol", "+ Volume at drop-through", "$M", 0),
     ("ec", "- Cost inflation on prior-year cash cost base", "$M", 0), ("easp", "+ ASPIRE (30% share)", "$M", 0),
-    ("est", "+ Indiana start-up", "$M", 0), ("be", "Building Envelope adj. EBITDA", "$M", 1), ("bem", "margin", "%", 0),
+    ("est", "+ Indiana start-up", "$M", 0), ("be0", "Before activist and any sale", "$M", 0), ("eact", "+ Activist margin recovery", "$M", 0), ("be", "Building Envelope adj. EBITDA", "$M", 1), ("bem", "margin", "%", 0),
     ("epc", "Price less cost inflation", "$M", 0), None,
-    ("corp", "Unallocated corporate", "$M", 0), ("tot", "GROUP ADJ. EBITDA", "$M", 1), ("m", "margin", "%", 0), ("g", "growth", "%", 0),
+    ("corp0", "Unallocated corporate, before activist", "$M", 0), ("csav", "+ Activist savings less stranded cost", "$M", 0), ("corp", "Unallocated corporate", "$M", 0), ("tot", "GROUP ADJ. EBITDA", "$M", 1), ("m", "margin", "%", 0), ("g", "growth", "%", 0),
     ("besh", "Building Envelope % of segment EBITDA", "%", 0), None,
     "Assumptions", ("dbm", "BM volume drop-through", "%", 0), ("dbe", "BE volume drop-through", "%", 0)])
 put(sg, f"C{S['dbm']}", .40, PCT)
@@ -410,18 +482,24 @@ for y in YEARS:
         put(sg, f"{c}{S['bma']}", f"={D('ma', y)}/{D('ma_x', y)}", NUM)
         put(sg, f"{c}{S['bm']}", f"=SUM({c}{S['b0']}:{c}{S['bma']})", NUM, bold=True)
         put(sg, f"{c}{S['bpc']}", f"={c}{S['bpx']}+{c}{S['bc']}", NUM)
-        put(sg, f"{c}{S['e0']}", f"={p}{S['be']}", NUM)
-        put(sg, f"{c}{S['epx']}", f"={pr('be')}*{D('be_p', y)}", NUM)
-        put(sg, f"{c}{S['evol']}", f"={pr('be')}*{D('be_v', y)}*$C${S['dbe']}", NUM)
-        put(sg, f"{c}{S['ec']}", f"=-({pr('be')}-{p}{S['be']})*{D('be_c', y)}", NUM)
+        put(sg, f"{c}{S['e0']}", f"={p}{S['be0']}", NUM)
+        put(sg, f"{c}{S['epx']}", f"={pr('be0')}*{D('be_p', y)}", NUM)
+        put(sg, f"{c}{S['evol']}", f"={pr('be0')}*{D('be_v', y)}*$C${S['dbe']}", NUM)
+        put(sg, f"{c}{S['ec']}", f"=-({pr('be0')}-{p}{S['be0']})*{D('be_c', y)}", NUM)
         put(sg, f"{c}{S['easp']}", f"=0.3*{D('asp', y)}", NUM)
         put(sg, f"{c}{S['est']}", f"={D('be_start', y)}", NUM)
-        put(sg, f"{c}{S['be']}", f"=SUM({c}{S['e0']}:{c}{S['est']})", NUM, bold=True)
+        put(sg, f"{c}{S['be0']}", f"=SUM({c}{S['e0']}:{c}{S['est']})", NUM)
+        put(sg, f"{c}{S['eact']}", "=" + AF("beu", y), NUM)
+        put(sg, f"{c}{S['be']}", f"=({c}{S['be0']}+{c}{S['eact']})*(1-{AF('sold', y)})", NUM, bold=True)
         put(sg, f"{c}{S['epc']}", f"={c}{S['epx']}+{c}{S['ec']}", NUM)
-        put(sg, f"{c}{S['corp']}", f"={p}{S['corp']}*(1+{D('corp_g', y)})", NUM)
+        put(sg, f"{c}{S['corp0']}", f"={p}{S['corp0']}*(1+{D('corp_g', y)})", NUM)
+        put(sg, f"{c}{S['csav']}", f"={AF('sav', y)}-{AF('sold', y)}*{AI('str')}", NUM)
+        put(sg, f"{c}{S['corp']}", f"={c}{S['corp0']}+{c}{S['csav']}", NUM)
+    if y <= E26:
+        put(sg, f"{c}{S['be0']}", f"={c}{S['be']}", NUM); put(sg, f"{c}{S['corp0']}", f"={c}{S['corp']}", NUM)
     put(sg, f"{c}{S['tot']}", f"={c}{S['bm']}+{c}{S['be']}+{c}{S['corp']}", NUM, bold=True, fill=FILL_KEY)
     put(sg, f"{c}{S['bmm']}", f"={c}{S['bm']}/{RV}{c}{R['bm']}", PCT)
-    put(sg, f"{c}{S['bem']}", f"={c}{S['be']}/{RV}{c}{R['be']}", PCT)
+    put(sg, f"{c}{S['bem']}", f"=IF({RV}{c}{R['be']}=0,0,{c}{S['be']}/{RV}{c}{R['be']})" if y in PROJ else f"={c}{S['be']}/{RV}{c}{R['be']}", PCT)
     put(sg, f"{c}{S['m']}", f"={c}{S['tot']}/{RV}{c}{R['tot']}", PCT)
     put(sg, f"{c}{S['besh']}", f"={c}{S['be']}/({c}{S['bm']}+{c}{S['be']})", PCT)
     if p:
@@ -434,7 +512,7 @@ I = layout(is_, 5, [
     ("aebit", "Adj. EBIT", "$M", 1), ("aebit_m", "margin", "%", 0), ("adj", "Adjusting items (integration, litigation, spin, impairment)", "$M", 0),
     ("ebit", "Operating income (GAAP)", "$M", 1), ("ie", "Interest expense", "$M", 0), ("ii", "Interest income", "$M", 0),
     ("oth", "Other non-operating", "$M", 0), ("pbt", "Pre-tax income", "$M", 1), ("tr", "tax rate", "%", 0), ("tax", "Income tax", "$M", 0),
-    ("eq", "Equity income + minority share of losses", "$M", 0), ("ni", "Net income to Amrize", "$M", 1), ("sh", "Diluted shares (average)", "M", 0),
+    ("eq", "Equity income + minority share of losses", "$M", 0), ("gain", "Gain / (loss) on roofing sale, after tax (activist toggle 2)", "$M", 0), ("ni", "Net income to Amrize", "$M", 1), ("sh", "Diluted shares (average)", "M", 0),
     ("geps", "Diluted EPS (GAAP)", "$", 0), ("ani", "Adjusted net income", "$M", 1), ("eps", "Adjusted diluted EPS", "$", 1), ("epsg", "growth", "%", 0),
     ("dps", "Dividends per share (cash paid)", "$", 0), None,
     "Memo: functional cost lines", ("cogs", "Cost of revenues", "$M", 0), ("sga", "SG&A", "$M", 0), ("sgap", "SG&A % revenue", "%", 0),
@@ -456,12 +534,12 @@ B = layout(bs, 5, [
     ("rotc", "Return on tangible capital (ex goodwill, intangibles)", "%", 0)])
 cf = sheet("Cash Flow", {"L": 3, "M": 70})
 C = layout(cf, 5, [
-    ("ni", "Net income", "$M", 0), ("da", "D&A", "$M", 0), ("sbc", "Stock-based compensation", "$M", 0), ("dar", "Receivables", "$M", 0),
+    ("ni", "Net income", "$M", 0), ("da", "D&A", "$M", 0), ("sbc", "Stock-based compensation", "$M", 0), ("ngain", "Less non-cash gain / (loss) on roofing sale", "$M", 0), ("dar", "Receivables", "$M", 0),
     ("dinv", "Inventories", "$M", 0), ("dap", "Payables", "$M", 0), ("ocf", "Other operating (taxes, pension, warranty, timing)", "$M", 0),
     ("cfo", "Cash from operations", "$M", 1), ("capex", "Capex, net of disposals", "$M", 0), ("fcf", "Free cash flow (company definition)", "$M", 1),
     ("fconv", "FCF / adj. net income", "%", 0), ("fps", "FCF per share", "$", 0), ("fl", "Finance lease principal", "$M", 0),
     ("fcfl", "FCF after finance leases", "$M", 1), ("ma", "Acquisitions", "$M", 0), ("div", "Dividends", "$M", 0),
-    ("post", "Cash after dividends and M&A", "$M", 1), ("bb", "Share repurchases", "$M", 0), ("dd", "Net debt issuance / (repayment)", "$M", 0),
+    ("post", "Cash after dividends and M&A", "$M", 1), ("disp", "Net proceeds from roofing sale", "$M", 0), ("bb", "Share repurchases", "$M", 0), ("dd", "Net debt issuance / (repayment)", "$M", 0),
     ("oth", "Other / FX / pre-spin parent funding", "$M", 0), ("net", "Net change in cash", "$M", 1), ("end", "Ending cash", "$M", 1), None,
     "Buyback mechanics", ("px", "Average repurchase price", "$", 0), ("bsh", "Shares repurchased", "M", 0)])
 IS, BS, CF = "'Income Statement'!", "'Balance Sheet'!", "'Cash Flow'!"
@@ -483,9 +561,9 @@ for y in YEARS:
     P("aebit_m", f"={c}{I['aebit']}/{c}{I['rev']}", PCT)
     P("ebit", f"={c}{I['aebit']}-{c}{I['adj']}", bold=True)
     P("pbt", f"={c}{I['ebit']}-{c}{I['ie']}+{c}{I['ii']}+{c}{I['oth']}", bold=True)
-    P("ni", f"={c}{I['pbt']}-{c}{I['tax']}+{c}{I['eq']}", bold=True)
+    P("ni", f"={c}{I['pbt']}-{c}{I['tax']}+{c}{I['eq']}+{c}{I['gain']}", bold=True)
     P("geps", f"={c}{I['ni']}/{c}{I['sh']}", EPS)
-    P("ani", f"={c}{I['ni']}+{c}{I['adj']}*(1-{c}{I['tr']})", bold=True)
+    P("ani", f"={c}{I['ni']}-{c}{I['gain']}+{c}{I['adj']}*(1-{c}{I['tr']})", bold=True)
     P("eps", f"={c}{I['ani']}/{c}{I['sh']}", EPS, bold=True, fill=FILL_KEY)
     if p:
         P("epsg", f"={c}{I['eps']}/{p}{I['eps']}-1", PCT)
@@ -507,8 +585,9 @@ for y in YEARS:
         P("sga", f"={c}{I['rev']}*{0.094 if y == E26 else 0.093}")
         P("cogs", f"={c}{I['rev']}-{c}{I['sga']}-{c}{I['ebit']}")
     if y in PROJ:
-        P("da", f"={c}{I['rev']}*{D('da', y)}")
-        P("adj", 50 if y == 2027 else 30)
+        P("da", f"={c}{I['rev']}*{D('da', y)}+{AF('sold', y)}*{RV}{c}{R['be0']}*({D('da', y)}-{AI('bda')})")
+        P("gain", "=" + AF("gain", y))
+        P("adj", f"={50 if y == 2027 else 30}+{AF('onec', y)}")
         P("ie", f"={BS}{p}{B['debt']}*0.062")
         P("ii", f"={BS}{p}{B['cash']}*0.025")
         P("oth", 0)
@@ -541,17 +620,19 @@ for y in YEARS[1:]:
         P("cash", f"={CF}{c}{C['end']}")
         for k in ("dso", "dio", "dpo"):
             P(k, f"={p}{B[k]}", NUM1)
-        P("ar", f"={IS}{c}{I['rev']}*{c}{B['dso']}/365")
-        P("inv", f"={IS}{c}{I['cogs']}*{c}{B['dio']}/365")
-        P("ap", f"={IS}{c}{I['cogs']}*{c}{B['dpo']}/365")
+        sl = lambda k: f"-{AF(k, y)}" if y in PROJ else ""
+        am = f"95*(1-{AF('sold', y)}*{AI('ish')})" if y in PROJ else "95"
+        P("ar", f"={IS}{c}{I['rev']}*{c}{B['dso']}/365" + sl("sar"))
+        P("inv", f"={IS}{c}{I['cogs']}*{c}{B['dio']}/365" + sl("sinv"))
+        P("ap", f"={IS}{c}{I['cogs']}*{c}{B['dpo']}/365" + sl("sap"))
         P("oca", f"={p}{B['oca']}")
         # finance-lease additions assumed equal to principal paid (asset grows, liability flat)
-        P("ppe", f"={p}{B['ppe']}-{CF}{c}{C['capex']}-({CF}{c}{C['da']}-95)-{CF}{c}{C['fl']}-0.4*{CF}{c}{C['ma']}")
-        P("gw", f"={p}{B['gw']}-0.6*{CF}{c}{C['ma']}")
-        P("int", f"={p}{B['int']}-95")
+        P("ppe", f"={p}{B['ppe']}-{CF}{c}{C['capex']}-({CF}{c}{C['da']}-{am})-{CF}{c}{C['fl']}-0.4*{CF}{c}{C['ma']}" + (f"-{AF('cl', y)}*{AI('ppe')}" if y in PROJ else ""))
+        P("gw", f"={p}{B['gw']}-0.6*{CF}{c}{C['ma']}" + (f"-{AF('cl', y)}*{AI('gw')}" if y in PROJ else ""))
+        P("int", f"={p}{B['int']}-{am}" + sl("sint"))
         for k in ("rou", "onca", "ol", "ocl", "dtl"):
             P(k, f"={p}{B[k]}")
-        P("oncl", f"={p}{B['oncl']}+{CF}{c}{C['ocf']}")
+        P("oncl", f"={p}{B['oncl']}+{CF}{c}{C['ocf']}" + (f"-{AF('cl', y)}*{AI('liab')}" if y in PROJ else ""))
         P("debt", f"={p}{B['debt']}+{CF}{c}{C['dd']}")
         P("eq", f"={p}{B['eq']}+{IS}{c}{I['ni']}+{CF}{c}{C['sbc']}+{CF}{c}{C['div']}+{CF}{c}{C['bb']}+{CF}{c}{C['oth']}", bold=True)
         P("she", 531.0 if y == E26 else f"={p}{B['she']}*1.002-{CF}{c}{C['bsh']}", NUM1)
@@ -582,22 +663,26 @@ for y in YEARS:
         P("ocf", f"={c}{C['cfo']}-SUM({c}{C['ni']}:{c}{C['dap']})")
     else:
         P("ni", f"={IS}{c}{I['ni']}"); P("da", f"={IS}{c}{I['da']}"); P("sbc", 30)
-        P("dar", f"={BS}{p}{B['ar']}-{BS}{c}{B['ar']}"); P("dinv", f"={BS}{p}{B['inv']}-{BS}{c}{B['inv']}")
-        P("dap", f"={BS}{c}{B['ap']}-{BS}{p}{B['ap']}")
+        act = y in PROJ
+        P("dar", f"={BS}{p}{B['ar']}-{BS}{c}{B['ar']}" + (f"-{AF('sar', y)}" if act else "")); P("dinv", f"={BS}{p}{B['inv']}-{BS}{c}{B['inv']}" + (f"-{AF('sinv', y)}" if act else ""))
+        P("dap", f"={BS}{c}{B['ap']}-{BS}{p}{B['ap']}" + (f"+{AF('sap', y)}" if act else ""))
+        if act:
+            P("ngain", f"=-{IS}{c}{I['gain']}"); P("disp", "=" + AF("snet", y))
         P("ocf", -250 if y == E26 else -50)
         P("cfo", f"=SUM({c}{C['ni']}:{c}{C['ocf']})", bold=True)
-        P("capex", -900 if y == E26 else f"=-{IS}{c}{I['rev']}*{D('capex', y)}")
+        P("capex", -900 if y == E26 else f"=-{IS}{c}{I['rev']}*{D('capex', y)}-{AF('sold', y)}*{RV}{c}{R['be0']}*({D('capex', y)}-{AI('bcx')})+{AF('capx', y)}")
         P("fl", -130 if y == E26 else f"={p}{C['fl']}*1.02")
         P("ma", -467 if y == E26 else f"=-{D('ma', y)}")
         P("div", f"=-{IS}{c}{I['dps']}*AVERAGE({BS}{p}{B['she']},{BS}{c}{B['she']})" if y == E26 else f"=-{IS}{c}{I['dps']}*{BS}{p}{B['she']}")
         P("post", f"={c}{C['fcfl']}+{c}{C['ma']}+{c}{C['div']}", bold=True)
-        P("bb", -1000 if y == E26 else f"=-MAX(0,{c}{C['post']})*{D('bb_pct', y)}-{D('lev_bb', y)}")
-        P("dd", -130 if y == E26 else f"=-({c}{C['post']}-MAX(0,{c}{C['post']})*{D('bb_pct', y)})+{D('lev_bb', y)}")
+        P("bb", -1000 if y == E26 else f"=-MAX(0,{c}{C['post']})*{D('bb_pct', y)}-{D('lev_bb', y)}-{AF('lbb', y)}-{AF('pbb', y)}")
+        P("dd", -130 if y == E26 else f"=-({c}{C['post']}-MAX(0,{c}{C['post']})*{D('bb_pct', y)})+{D('lev_bb', y)}+{AF('lbb', y)}-{AF('sold', y)}*({AF('snet', y - 1) if y > 2027 else 0}-{AF('pbb', y)})")
         P("oth", 0)
-        P("net", f"={c}{C['post']}+{c}{C['bb']}+{c}{C['dd']}+{c}{C['oth']}", bold=True)
+        P("net", f"={c}{C['post']}+{c}{C['disp']}+{c}{C['bb']}+{c}{C['dd']}+{c}{C['oth']}", bold=True)
         P("end", f"={BS}{p}{B['cash']}+{c}{C['net']}", bold=True)
         P("px", 44.55 if y == E26 else (f"=Summary!$B$5*(1+{D('px_g', y)}/2)" if y == 2027 else f"={p}{C['px']}*(1+{D('px_g', y)})"), EPS)
-        P("bsh", f"=-{c}{C['bb']}/{c}{C['px']}", NUM1)
+        xb = f"({AF('lbb', y)}+{AF('pbb', y)})"
+        P("bsh", f"=-{c}{C['bb']}/{c}{C['px']}" if y == E26 else f"=(-{c}{C['bb']}-{xb})/{c}{C['px']}+{xb}/({c}{C['px']}*(1+{AI('prem')}))", NUM1)
     P("fcf", f"={c}{C['cfo']}+{c}{C['capex']}", bold=True, fill=FILL_KEY)
     P("fcfl", f"={c}{C['fcf']}+{c}{C['fl']}", bold=True)
     P("fconv", f"={c}{C['fcf']}/{IS}{c}{I['ani']}", PCT)
@@ -729,7 +814,7 @@ for i, x in enumerate((7, 8, 9, 10, 11, 12)):
 # ================================================================= Activist playbook
 ac = sheet("Activist Playbook", {"B": 14, "C": 14, "D": 14, "E": 14, "F": 14, "G": 14, "H": 50}, a=52)
 title(ac, "What Elliott can actually do, when, and what each lever is worth",
-      "Elliott disclosed 3.26% on 22-Dec-2026: 0.573% in shares and 2.687% through financial instruments (SIX notice via press). No explicit demands yet.")
+      "Stand-alone values. To see the playbook in returns, use Drivers!C6 and the Activist Case tab. Elliott disclosed 3.26% on 22-Dec-2026: 0.573% in shares and 2.687% through financial instruments (SIX notice via press). No explicit demands yet.")
 section(ac, 4, "A. Value of each lever, per share (on 2027E, live scenario)", 8)
 header(ac, 5, ["Lever", "Size $M", "Multiple", "One-off cost $M", "Value $M", "Per share", "% of price", "Comment"])
 for i, (lab, sz, x, one, cm) in enumerate([
@@ -771,8 +856,8 @@ RT = [("Entry price", "=Summary!B5", EPS), ("Shares YE26 (M)", f"={BS}{COL[E26]}
       ("Net debt YE26E ($M)", f"={BS}{COL[E26]}{B['nd']}", NUM), ("Enterprise value ($M)", "=C7+C8", NUM), ("P/E 2026E", f"=C5/{IS}{COL[E26]}{I['eps']}", MULT),
       ("P/E 2027E", f"=C5/{IS}{E27}{I['eps']}", MULT), ("EV/EBITDA 2026E", f"=C9/{IS}{COL[E26]}{I['ebitda']}", MULT), ("EV/EBITDA 2027E", f"=C9/{IS}{E27}{I['ebitda']}", MULT),
       ("FCF yield 2027E (after finance leases)", f"={CF}{E27}{C['fcfl']}/C7", PCT), ("Exit: 2030E adj. EBITDA", f"={IS}{Y30}{I['ebitda']}", NUM),
-      ("Exit EV/EBITDA", f"={D('exit_ev', 2029)}", MULT), ("Net debt YE29", f"={BS}{Y29}{B['nd']}", NUM), ("Shares YE29 (M)", f"={BS}{Y29}{B['she']}", NUM1),
-      ("Exit price, EV/EBITDA method", "=(C15*C16-C17)/C18", EPS), ("Exit: 2030E adj. EPS", f"={IS}{Y30}{I['eps']}", EPS), ("Exit P/E", f"={D('exit_pe', 2029)}", MULT),
+      ("Exit EV/EBITDA", f"={D('exit_ev', 2029)}+{AS('s5')}*{AI('rev')}", MULT), ("Net debt YE29", f"={BS}{Y29}{B['nd']}", NUM), ("Shares YE29 (M)", f"={BS}{Y29}{B['she']}", NUM1),
+      ("Exit price, EV/EBITDA method", "=(C15*C16-C17)/C18", EPS), ("Exit: 2030E adj. EPS", f"={IS}{Y30}{I['eps']}", EPS), ("Exit P/E", f"={D('exit_pe', 2029)}+{AS('s5')}*{AI('rpe')}", MULT),
       ("Exit price, P/E method", "=C20*C21", EPS), ("Exit price used (average)", "=AVERAGE(C19,C22)", EPS),
       ("Dividends 2027-29 ($/sh)", f"=SUM({IS}{E27}{I['dps']}:{Y29}{I['dps']})", EPS), ("Multiple of money", "=(C23+C24)/C5", '0.00"x"'), ("3-year IRR", "=IRR(C43:F43)", PCT),
       ("Adj. EPS CAGR 2026-30E", f"=({IS}{Y30}{I['eps']}/{IS}{COL[E26]}{I['eps']})^(1/4)-1", PCT), ("Adj. EBITDA CAGR 2026-30E", f"=({IS}{Y30}{I['ebitda']}/{IS}{COL[E26]}{I['ebitda']})^(1/4)-1", PCT)]
@@ -803,6 +888,60 @@ for i, x in enumerate((8, 9, 9.5, 10, 11, 12)):
         c = L(3 + j)
         put(rt, f"{c}{56+i}", f"=((($B{56+i}*{c}$55-$C$17)/$C$18+$C$24)/$C$5)^(1/3)-1", PCT)
 
+# ================================================================= Activist Case: live formulas
+title(av, "Activist Case: the playbook run through the three statements",
+      "Turn it on at Drivers!C6. Section A follows the live settings; section B is a static record of every setting.")
+for k, vals in (("ph1", [.25, .75, 1, 1, 1]), ("oph", [.6, .4, 0, 0, 0]), ("ph2", [0, .33, .67, 1, 1]), ("ph3", [1, 0, 0, 0, 0]), ("ph4", [.4, .6, 0, 0, 0])):
+    for y, v in zip(PROJ, vals):
+        put(av, f"{COL[y]}{AY[k]}", v, PCT)
+year_header(av, AY["ph1"] - 1, "D. What flows into the statements", "")
+SG = "'Segment EBITDA'!"
+for y in PROJ:
+    c = COL[y]
+    n = COL.get(y + 1, c)
+    W = lambda k, v, f=NUM, **kw: put(av, f"{c}{AY[k]}", v, f, **kw)
+    i_ = lambda k: f"$C${AR[k]}"
+    W("sav", f"=$D${AR['s1']}*{i_('run')}*{c}{AY['ph1']}"); W("onec", f"=$D${AR['s1']}*{i_('one')}*{c}{AY['oph']}")
+    W("beu", f"=$D${AR['s2']}*{c}{AY['ph2']}*MAX(0,MIN({i_('cap')}*{RV}{c}{R['be0']},{i_('cred')}*({i_('tgt')}*{RV}{c}{R['be0']}-{SG}{c}{S['be0']})))")
+    W("capx", f"=$D${AR['s3']}*{i_('cut')}*{c}{AY['ph3']}"); W("lbb", f"=$D${AR['s4']}*{c}{AY['ph4']}*MAX(0,'Activist Playbook'!$B$13)")
+    W("cl", f"=$D${AR['s5']}*{int(y == 2028)}", "0"); W("sold", f"=$D${AR['s5']}*{int(y > 2028)}", "0")
+    W("gross", f"={c}{AY['cl']}*{i_('sx')}*({SG}{n}{S['be0']}+{SG}{n}{S['eact']})"); W("stax", f"=-MAX(0,{c}{AY['gross']}-{i_('basis')})*{i_('tx')}"); W("sfee", f"=-{c}{AY['gross']}*{i_('fee')}")
+    W("snet", f"=SUM({c}{AY['gross']}:{c}{AY['sfee']})", bold=True, fill=FILL_KEY)
+    sh_ = f"{RV}{c}{R['be0']}/{RV}{c}{R['tot']}"
+    W("sar", f"={c}{AY['cl']}*{RV}{c}{R['be0']}*{BS}{c}{B['dso']}/365"); W("sinv", f"={c}{AY['cl']}*{sh_}*{IS}{c}{I['cogs']}*{BS}{c}{B['dio']}/365")
+    W("sap", f"={c}{AY['cl']}*{sh_}*{IS}{c}{I['cogs']}*{BS}{c}{B['dpo']}/365"); W("sint", f"={c}{AY['cl']}*{i_('ish')}*({BS}{COL[y-1]}{B['int']}-95)")
+    W("book", f"={c}{AY['sar']}+{c}{AY['sinv']}-{c}{AY['sap']}+{c}{AY['sint']}+{c}{AY['cl']}*({i_('ppe')}+{i_('gw')}-{i_('liab')})"); W("gain", f"={c}{AY['snet']}-{c}{AY['book']}")
+    W("pbb", 0 if y != 2029 else f"={c}{AY['sold']}*MAX(0,MIN({COL[2028]}{AY['snet']},IF($D${AR['s4']}=1,{i_('lev')},{BS}{COL[E26]}{B['lev']})*{SG}{c}{S['tot']}-{BS}{COL[2028]}{B['nd']}))", font=F_BASE, fill=PatternFill())
+section(av, 4, "A. Live result at the current settings", LASTC)
+put(av, "A5", '="Scenario: "&Drivers!D4&"   |   Activist playbook: "&Drivers!D6', font=F_BOLD)
+for i, (lab, v, f) in enumerate([
+    ("3-year IRR", "='Returns (3Y)'!C26", PCT), ("Exit price, Dec-29", "='Returns (3Y)'!C23", EPS), ("3-year IRR if only EV/EBITDA is used (ignores the P/E credit for debt)", "=IRR('Returns (3Y)'!C44:F44)", PCT),
+    ("Peak year-end net debt / EBITDA, 2027-29", f"=MAX({BS}{COL[2027]}{B['lev']}:{COL[2029]}{B['lev']})", '0.0"x"'), ("Price that gives a 20% IRR", "='Returns (3Y)'!C37", EPS),
+    ("Memo: whole company sold Dec-28 at Summit's multiple on 2029E EBITDA, price per share", f"=(Peers!E24*{SG}{COL[2029]}{S['tot']}-{BS}{COL[2028]}{B['nd']}-600)/{BS}{COL[2028]}{B['she']}", EPS),
+    ("Memo: two-year IRR on that sale (needs a buyer with >$35B; not part of the toggle)", f"=((C11+{IS}{COL[2028]}{I['dps']}+{IS}{COL[2027]}{I['dps']})/Summary!B5)^(1/2)-1", PCT)]):
+    label(av, 6 + i, lab, indent=1); put(av, f"C{6+i}", v, f, bold=i == 0, fill=FILL_KEY if i == 0 else None)
+label(rt, 44, "   Same, EV/EBITDA exit only")
+put(rt, "C44", "=C43", EPS); put(rt, "D44", "=D43", EPS); put(rt, "E44", "=E43", EPS); put(rt, "F44", "=F43-C23+C19", EPS)
+if SCEN_VALUES and "activist" in SCEN_VALUES:
+    section(av, 14, "B. Impact on returns (static; re-run with run_scenarios.py)", LASTC)
+    header(av, 15, ["3-year IRR", "", "Bear", "Base", "Bull", "Prob-wtd", "", "Base exit price", "Base 2030E EPS", "Base peak lev."])
+    for i, x in enumerate(SCEN_VALUES["activist"]["grid"]):
+        put(av, f"A{16+i}", x[0])
+        for c, v, f in zip("CDEHIJ", x[1:], (PCT, PCT, PCT, EPS, EPS, '0.0"x"')):
+            put(av, f"{c}{16+i}", v, f, font=F_BASE, fill=PatternFill())
+        put(av, f"F{16+i}", f"=SUMPRODUCT(C{16+i}:E{16+i},Drivers!$C$5:$E$5)", PCT, bold=True)
+    header(av, 20, ["Levers added one after another", "", "Base IRR", "Added", "Exit price", "EV-only IRR", "", "Bear IRR", "Added"])
+    for i, x in enumerate(SCEN_VALUES["activist"]["steps"]):
+        put(av, f"A{21+i}", x[0])
+        for c, v, f in zip("CEFH", x[1:], (PCT, EPS, PCT, PCT)):
+            put(av, f"{c}{21+i}", v, f, font=F_BASE, fill=PatternFill())
+        if i:
+            put(av, f"D{21+i}", f"=C{21+i}-C{20+i}", '+0.0%;-0.0%;0.0%'); put(av, f"I{21+i}", f"=H{21+i}-H{20+i}", '+0.0%;-0.0%;0.0%')
+    note(av, "A41", "Swiss law caps treasury stock at 10% of capital unless shareholders approve cancellation (10-K). The levered buyback is about that size and the sale buyback more, so both need shareholder votes.")
+    header(av, 29, ["Tests on my activist assumptions, Base case", "", "IRR", "vs off"])
+    for i, x in enumerate(SCEN_VALUES["activist"]["tests"]):
+        put(av, f"A{30+i}", x[0]); put(av, f"C{30+i}", x[1], PCT, font=F_BASE, fill=PatternFill()); put(av, f"D{30+i}", f"=C{30+i}-$D$16", '+0.0%;-0.0%;0.0%')
+
 # ================================================================= DCF
 dc = sheet("DCF")
 title(dc, "DCF cross-check, live scenario", "Unlevered FCF on adjusted EBIT, after finance-lease principal (a real cost of the quarry fleet). Adjusting items excluded.")
@@ -818,7 +957,7 @@ K = COL[2031]
 DC = [("Risk-free (est.)", .043, PCT), ("Equity risk premium", .05, PCT), ("Beta (est.)", 1.1, "0.00"), ("Cost of equity", "=C15+C16*C17", PCT), ("After-tax cost of debt", "=0.055*(1-0.24)", PCT),
       ("Equity weight", f"='Returns (3Y)'!C7/('Returns (3Y)'!C7+{BS}{COL[E26]}{B['debt']})", PCT), ("(blank)", None, None), ("WACC", "=C20*C18+(1-C20)*C19", PCT), ("Terminal growth", .025, PCT),
       ("Terminal-year capex / D&A (normalised)", .92, PCT), ("Terminal UFCF", f"=({K}5*(1-{IS}{K}{I['tr']})+{K}7*(1-C24)+{K}9)*(1+C23)", NUM), ("Terminal value", "=C25/(C22-C23)", NUM), ("PV terminal value", f"=C26/(1+C22)^{K}12", NUM),
-      ("PV of UFCF (excl. bolt-on M&A cost)", f"=SUM({E27}13:{K}13)", NUM), ("Less PV of bolt-on M&A", f"=-({'+'.join(f'{D(chr(109)+chr(97), y)}/(1+C22)^{COL[y]}12' for y in PROJ)})", NUM),
+      ("PV of UFCF (excl. bolt-on M&A cost)", f"=SUM({E27}13:{K}13)", NUM), ("Less PV of bolt-on M&A, plus PV of any roofing sale proceeds", f"={AF('snet', 2028)}/(1+C22)^2-({'+'.join(f'{D(chr(109)+chr(97), y)}/(1+C22)^{COL[y]}12' for y in PROJ)})", NUM),
       ("Enterprise value", "=SUM(C27:C29)", NUM), ("Less net debt and other claims", f"=-{BS}{COL[E26]}{B['nd']}-600", NUM), ("Equity per share", f"=(C30+C31)/{BS}{COL[E26]}{B['she']}", EPS), ("vs price", "=C32/Summary!B5-1", PCT),
       ("Terminal value % of EV", "=C27/C30", PCT)]
 for i, (lab, v, f) in enumerate(DC):
@@ -834,7 +973,7 @@ for i, w in enumerate((.075, .08, .085, .09, .095)):
     pv = "+".join(f"({COL[y]}$11-{D('ma', y)})/(1+$B{rr})^{COL[y]}$12" for y in PROJ)
     for j in range(5):
         c = L(3 + j)
-        put(dc, f"{c}{rr}", f"=({pv}+$C$25/(1+$C$23)*(1+{c}$37)/($B{rr}-{c}$37)/(1+$B{rr})^${K}$12+$C$31)/{BS}${COL[E26]}${B['she']}", EPS)
+        put(dc, f"{c}{rr}", f"=({pv}+{AV}${COL[2028]}${AY['snet']}/(1+$B{rr})^2+$C$25/(1+$C$23)*(1+{c}$37)/($B{rr}-{c}$37)/(1+$B{rr})^${K}$12+$C$31)/{BS}${COL[E26]}${B['she']}", EPS)
 
 # ================================================================= Channel & cost evidence
 ch = sheet("Channel Checks", {"B": 34, "C": 100}, a=14)
@@ -924,6 +1063,7 @@ for c in "BCDEFGHI":
     sm.column_dimensions[c].width = 12
 title(sm, "Amrize Ltd (NYSE: AMRZ): model summary", f"Price as of {ENTRY_DATE}. $M except per share. Live scenario per Drivers!C4.")
 put(sm, "A4", "Live scenario", font=F_BOLD); put(sm, "B4", "=Drivers!D4", bold=True, fill=FILL_KEY)
+put(sm, "D4", "Activist playbook", font=F_BOLD); put(sm, "F4", "=Drivers!D6", bold=True, fill=FILL_KEY)
 put(sm, "A5", "Share price", font=F_BOLD); put(sm, "B5", ENTRY_PX, EPS)
 SY = [2024, 2025, 2026, 2027, 2028, 2029, 2030]
 header(sm, 7, [""] + [f"{y}{'A' if y in HIST else 'E'}" for y in SY])
@@ -949,14 +1089,15 @@ CHK = [("Balance sheet balances, 2024-31", f"=SUMPRODUCT(ABS({BS}{COL[2024]}{B['
        ("9M'26 adj. EBITDA ties to 10-Q within $1M rounding ($2,253M)", f"=IF(ABS(Quarterly!{QC[QS[8]]}{Q['ebitda']}-2253)<=1,0,1)"),
        ("9M'26 revenue ties to 10-Q within $1M rounding ($9,445M)", f"=IF(ABS(Quarterly!{QC[QS[8]]}{Q['rev']}-9445)<=1,0,1)"),
        ("SOTP EBITDA ties to group 2027E", f"=ROUND('SOTP & Break-up'!C20-{IS}{E27}{I['ebitda']},1)"),
-       ("Returns attribution ties", "='Returns (3Y)'!C52")]
+       ("Returns attribution ties", "='Returns (3Y)'!C52"),
+       ("Toggle off means no activist cash flows", f"=IF(Drivers!C6=0,SUM({AV}{COL[2027]}{AY['sav']}:{COL[2031]}{AY['lbb']},{AV}{COL[2027]}{AY['cl']}:{COL[2031]}{AY['snet']},{AV}{COL[2027]}{AY['pbb']}:{COL[2031]}{AY['pbb']}),0)")]
 for i, (lab, f) in enumerate(CHK):
     put(sm, f"A{37+i}", lab); put(sm, f"B{37+i}", f, '0.00')
 note(sm, "A45", "Colours: blue on yellow = input, black = formula, green = link to another tab, green fill = key output.")
 note(sm, "A46", "Sources: Amrize 10-K FY25, 10-Q Q1-Q3'26, 8-Ks; peer Q3'26 releases (SEC EDGAR); prices 24-Dec-2026; estimates are marked where they appear.")
 
 order = ["Summary", "Scenarios", "Drivers", "Quarterly", "Revenue Model", "Segment EBITDA", "Income Statement", "Balance Sheet", "Cash Flow", "Returns (3Y)", "DCF",
-         "SOTP & Break-up", "Activist Playbook", "Peers", "Channel Checks", "Governance & Forensics", "KPI & Driver Map"]
+         "SOTP & Break-up", "Activist Playbook", "Activist Case", "Peers", "Channel Checks", "Governance & Forensics", "KPI & Driver Map"]
 wb._sheets = [wb[n] for n in order]
 for ws in wb.worksheets:
     if ws.title in ("Drivers", "Revenue Model", "Segment EBITDA", "Income Statement", "Balance Sheet", "Cash Flow", "Quarterly"):
